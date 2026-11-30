@@ -1,4 +1,14 @@
-<title>Nuntius</title>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nuntius: One Chip That Speaks Many Protocols — Khoi Nguyen</title>
+<meta name="description" content="A Tiny Tapeout chip on IHP CMOS5L that runs protocols as firmware on two cycle-exact engines: 50 protocol families, a random post-freeze trial passed 3 of 3, timing met at 60 MHz.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#f4f2ed">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
@@ -81,6 +91,9 @@ code{font-family:"IBM Plex Mono","SFMono-Regular",Consolas,monospace;font-size:0
 .a7-closeup{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,0.75fr);gap:20px;align-items:start;margin-top:24px}
 .a7-closeup .a7-fig{margin:0}
 @media (max-width:600px){.a7-closeup{grid-template-columns:minmax(0,1fr)}}
+.a7-swipe{display:none}
+/* Surfer screenshots are 1920 CSS px wide; shrunk to a phone's width their text is unreadable, so they scroll instead. */
+@media (max-width:720px){.a7-wave img{width:1500px;max-width:none}.a7-swipe{display:block;margin-top:20px;font-size:14px;color:var(--muted)}}
 .a7-cap{font-family:var(--font-mono);font-size:11px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
 .a7-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px 32px;margin-top:24px}
 .a7-card p{margin:0;color:var(--muted);font-size:15px;line-height:1.6}
@@ -231,15 +244,16 @@ code{font-family:"IBM Plex Mono","SFMono-Regular",Consolas,monospace;font-size:0
     <div class="wrap">
       <div class="section-head"><h2>Waveforms</h2><span class="section-index">Surfer, RTL simulation</span></div>
       <p class="pd-lede">Screenshots of the Surfer waveform viewer on simulations of the real hardware design: the chip's pins, and engine 0's program counter (pc_q) stepping through the program. The test bench clock is 20&nbsp;ns, so times here are 1.2 times longer than on the 60&nbsp;MHz chip. sigrok, an independent decoder, reads these simulations as the bytes named in each caption.</p>
-      <figure class="a7-fig dark"><img src="surfer_uart_tx_115200.png" alt="Surfer screenshot. UART: byte 0xA5 on uo_0; pc_q loops 04/05, one bit per loop" loading="lazy"></figure>
+      <p class="a7-swipe">Swipe sideways on each waveform to follow it in time.</p>
+      <figure class="a7-fig dark a7-wave"><img src="surfer_uart_tx_115200.png" alt="Surfer screenshot. UART: byte 0xA5 on uo_0; pc_q loops 04/05, one bit per loop" loading="lazy"></figure>
       <p class="a7-cap">UART: byte 0xA5 on uo_0; pc_q loops 04/05, one bit per loop</p>
-      <figure class="a7-fig dark"><img src="surfer_i2c_400khz.png" alt="Surfer screenshot. I2C at 400 kHz: open-drain clock (line 1) and data (line 0); uio_oe drives low, uio_in is the wire" loading="lazy"></figure>
+      <figure class="a7-fig dark a7-wave"><img src="surfer_i2c_400khz.png" alt="Surfer screenshot. I2C at 400 kHz: open-drain clock (line 1) and data (line 0); uio_oe drives low, uio_in is the wire" loading="lazy"></figure>
       <p class="a7-cap">I2C at 400 kHz: open-drain clock (line 1) and data (line 0); uio_oe drives low, uio_in is the wire</p>
-      <figure class="a7-fig dark"><img src="surfer_spi_master_mode0.png" alt="Surfer screenshot. SPI mode 0: CS uo_2, clock uo_1, 0xA5 out on uo_0, 0x5A in on ui_in_3" loading="lazy"></figure>
+      <figure class="a7-fig dark a7-wave"><img src="surfer_spi_master_mode0.png" alt="Surfer screenshot. SPI mode 0: CS uo_2, clock uo_1, 0xA5 out on uo_0, 0x5A in on ui_in_3" loading="lazy"></figure>
       <p class="a7-cap">SPI mode 0: CS uo_2, clock uo_1, 0xA5 out on uo_0, 0x5A in on ui_in_3</p>
-      <figure class="a7-fig dark"><img src="surfer_usb_tx.png" alt="Surfer screenshot. Low-speed USB: one data packet on D+ (uio_out_0) and D- (uio_out_1)" loading="lazy"></figure>
+      <figure class="a7-fig dark a7-wave"><img src="surfer_usb_tx.png" alt="Surfer screenshot. Low-speed USB: one data packet on D+ (uio_out_0) and D- (uio_out_1)" loading="lazy"></figure>
       <p class="a7-cap">Low-speed USB: one data packet on D+ (uio_out_0) and D- (uio_out_1)</p>
-      <figure class="a7-fig dark"><img src="surfer_manchester_10mbit.png" alt="Surfer screenshot. Manchester (10BASE-T line code): pc_q stays at 01 while the lane's encoding table sends every bit" loading="lazy"></figure>
+      <figure class="a7-fig dark a7-wave"><img src="surfer_manchester_10mbit.png" alt="Surfer screenshot. Manchester (10BASE-T line code): pc_q stays at 01 while the lane's encoding table sends every bit" loading="lazy"></figure>
       <p class="a7-cap">Manchester (10BASE-T line code): pc_q stays at 01 while the lane's encoding table sends every bit</p>
     </div>
   </section>
@@ -285,6 +299,14 @@ code{font-family:"IBM Plex Mono","SFMono-Regular",Consolas,monospace;font-size:0
     }
     </script>
     <script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/addons/"}}</script>
+    <script>
+// On phones the waveforms scroll; start past Surfer's empty Scopes panel (about 15% of the screenshot width).
+for (const f of document.querySelectorAll('.a7-wave')) {
+  const img = f.querySelector('img');
+  const skip = () => { if (f.scrollWidth > f.clientWidth) f.scrollLeft = img.clientWidth * 0.15; };
+  img.complete ? skip() : img.addEventListener('load', skip);
+}
+</script>
     <script type="module" src="chip3d/viewer.js"></script>
   </section>
 
