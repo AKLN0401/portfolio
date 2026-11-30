@@ -195,7 +195,37 @@ code{font-family:"IBM Plex Mono","SFMono-Regular",Consolas,monospace;font-size:0
     </div>
   </section>
 
-  <section class="section" id="specs" style="border-top:none;">
+  <section class="section" id="chip3d-section" style="border-top:none;">
+    <div class="wrap">
+      <div class="section-head"><h2>3D model</h2><span class="section-index">GDS &rarr; 3D</span></div>
+      <p class="pd-lede">Every drawn layer of the chip, from the transistor active areas up to Metal4, including the standard cells, both SRAMs, and the cat. It is generated from the final GDS, with layer heights from the PDK, and is true to scale until you spread the layers apart.</p>
+      <div class="k3d" id="chip3d">
+        <div class="k3d-stage"><div class="k3d-tags"></div>
+          <div class="k3d-levels" role="group" aria-label="View"><button type="button" id="k3d-reset">Reset view</button><button type="button" id="k3d-top">Top view</button><button type="button" id="k3d-tags-btn" aria-pressed="true">Labels</button></div>
+          <div class="k3d-loadbox" id="k3d-loadbox"><div class="k3d-loadbar"><i id="k3d-load"></i></div><span id="k3d-load-txt">loading layout&hellip;</span></div>
+          <div class="k3d-hud"><b id="k3d-level"></b><br><span id="k3d-scale"></span></div>
+        </div>
+        <div class="k3d-panel">
+          <div class="k3d-ctl"><span class="k3d-h">Explode <output id="k3d-explode-out">off (true scale)</output></span><input type="range" id="k3d-explode" min="0" max="100" value="0" aria-label="Spread the layers apart">
+            <label><input type="checkbox" id="k3d-stretch"> Stretch heights &times;10</label>
+            <label><input type="checkbox" id="k3d-photo" checked> Photo mode (ray-traced look)</label>
+            <small>Drag to rotate &middot; scroll or pinch to zoom &middot; right-drag, shift-drag, or two-finger drag to pan</small></div>
+          <div class="k3d-ctl"><span class="k3d-h">Layers <button type="button" id="k3d-all">Show all</button></span><div class="k3d-list" id="k3d-layerlist"></div></div>
+        </div>
+      </div>
+    </div>
+    <script>
+    if (!(window.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports('importmap'))) {
+      document.getElementById('chip3d').classList.add('k3d-nogl');
+      document.querySelector('#chip3d .k3d-loadbar').style.display = 'none';
+      document.getElementById('k3d-load-txt').textContent = 'This browser is too old for the 3D view.';
+    }
+    </script>
+    <script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/addons/"}}</script>
+    <script type="module" src="chip3d/viewer.js"></script>
+  </section>
+
+  <section class="section" id="specs">
     <div class="wrap">
       <div class="section-head"><h2>Specs</h2><span class="section-index">Overview</span></div>
       <div class="two-col">
@@ -256,6 +286,14 @@ code{font-family:"IBM Plex Mono","SFMono-Regular",Consolas,monospace;font-size:0
       <figure class="a7-fig dark a7-wave"><img src="surfer_manchester_10mbit.png" alt="Surfer screenshot. Manchester (10BASE-T line code): pc_q stays at 01 while the lane's encoding table sends every bit" loading="lazy"></figure>
       <p class="a7-cap">Manchester (10BASE-T line code): pc_q stays at 01 while the lane's encoding table sends every bit</p>
     </div>
+      <script>
+// On phones the waveforms scroll; start past Surfer's empty Scopes panel (about 15% of the screenshot width).
+for (const f of document.querySelectorAll('.a7-wave')) {
+  const img = f.querySelector('img');
+  const skip = () => { if (f.scrollWidth > f.clientWidth) f.scrollLeft = img.clientWidth * 0.15; };
+  img.complete ? skip() : img.addEventListener('load', skip);
+}
+</script>
   </section>
 
   <section class="section" id="layout">
@@ -270,44 +308,6 @@ code{font-family:"IBM Plex Mono","SFMono-Regular",Consolas,monospace;font-size:0
       </div>
       <p class="a7-cap">Closer in. Left: placed flip-flops and gates with everything above Metal1 hidden; the horizontal bands are the power rails between cell rows. Right: one NAND2 gate. The red strips are the polysilicon gates, the two PMOS transistors sit in the n-well at the top, and the two NMOS transistors sit below.</p>
     </div>
-  </section>
-
-  <section class="section" id="chip3d-section">
-    <div class="wrap">
-      <div class="section-head"><h2>3D model</h2><span class="section-index">GDS &rarr; 3D</span></div>
-      <p class="pd-lede">Every drawn layer of the chip, from the transistor active areas up to Metal4, including the standard cells, both SRAMs, and the cat. It is generated from the final GDS, with layer heights from the PDK, and is true to scale until you spread the layers apart.</p>
-      <div class="k3d" id="chip3d">
-        <div class="k3d-stage"><div class="k3d-tags"></div>
-          <div class="k3d-levels" role="group" aria-label="View"><button type="button" id="k3d-reset">Reset view</button><button type="button" id="k3d-top">Top view</button><button type="button" id="k3d-tags-btn" aria-pressed="true">Labels</button></div>
-          <div class="k3d-loadbox" id="k3d-loadbox"><div class="k3d-loadbar"><i id="k3d-load"></i></div><span id="k3d-load-txt">loading layout&hellip;</span></div>
-          <div class="k3d-hud"><b id="k3d-level"></b><br><span id="k3d-scale"></span></div>
-        </div>
-        <div class="k3d-panel">
-          <div class="k3d-ctl"><span class="k3d-h">Explode <output id="k3d-explode-out">off (true scale)</output></span><input type="range" id="k3d-explode" min="0" max="100" value="0" aria-label="Spread the layers apart">
-            <label><input type="checkbox" id="k3d-stretch"> Stretch heights &times;10</label>
-            <label><input type="checkbox" id="k3d-photo" checked> Photo mode (ray-traced look)</label>
-            <small>Drag to rotate &middot; scroll or pinch to zoom &middot; right-drag, shift-drag, or two-finger drag to pan</small></div>
-          <div class="k3d-ctl"><span class="k3d-h">Layers <button type="button" id="k3d-all">Show all</button></span><div class="k3d-list" id="k3d-layerlist"></div></div>
-        </div>
-      </div>
-    </div>
-    <script>
-    if (!(window.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports('importmap'))) {
-      document.getElementById('chip3d').classList.add('k3d-nogl');
-      document.querySelector('#chip3d .k3d-loadbar').style.display = 'none';
-      document.getElementById('k3d-load-txt').textContent = 'This browser is too old for the 3D view.';
-    }
-    </script>
-    <script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/addons/"}}</script>
-    <script>
-// On phones the waveforms scroll; start past Surfer's empty Scopes panel (about 15% of the screenshot width).
-for (const f of document.querySelectorAll('.a7-wave')) {
-  const img = f.querySelector('img');
-  const skip = () => { if (f.scrollWidth > f.clientWidth) f.scrollLeft = img.clientWidth * 0.15; };
-  img.complete ? skip() : img.addEventListener('load', skip);
-}
-</script>
-    <script type="module" src="chip3d/viewer.js"></script>
   </section>
 
   <section class="section" id="margin">
