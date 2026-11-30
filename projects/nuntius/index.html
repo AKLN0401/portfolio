@@ -1,0 +1,402 @@
+<title>Nuntius</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+/* Rules taken from AKLN0401/portfolio css/style.css (final cascade values) and projects/npu-tapeout.html; light only, as on the site. */
+:root{--ink:#141413;--paper:#faf9f5;--paper-raised:#f0eee6;--muted:#5e5d59;--line:#e3e0d6;--accent:#141413;--accent-ink:#ffffff;--clay:#c96442;--font-display:"Newsreader","Iowan Old Style",Georgia,serif;--font-body:"Inter Tight","Helvetica Neue",Arial,sans-serif;--font-mono:var(--font-body);--max-w:1240px;--gutter:24px;--dur-fast:120ms;--dur-med:220ms;--ease:cubic-bezier(0.2,0.6,0.2,1)}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:var(--ink);text-decoration-color:var(--clay);text-underline-offset:3px}
+ul{margin:0;padding:0;list-style:none}
+h1,h2,h3,h4{margin:0;line-height:1.08}
+h1,h2{font-family:var(--font-display);font-weight:400;letter-spacing:-0.015em}
+h3,h4{font-family:var(--font-body);font-weight:600;letter-spacing:-0.005em}
+p{margin:0}
+strong{font-weight:600}
+code{font-family:"IBM Plex Mono","SFMono-Regular",Consolas,monospace;font-size:0.92em}
+:focus-visible{outline:2px solid var(--clay);outline-offset:2px}
+.wrap{max-width:var(--max-w);margin:0 auto;padding:0 max(var(--gutter),env(safe-area-inset-right,0px)) 0 max(var(--gutter),env(safe-area-inset-left,0px))}
+.skip-link{position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--paper);padding:12px 18px;z-index:200;font-family:var(--font-mono);font-size:13px}
+.skip-link:focus{left:var(--gutter);top:var(--gutter)}
+.label{font-family:var(--font-mono);font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);font-variant-numeric:tabular-nums}
+.section{padding:88px 0;border-top:1px solid var(--line)}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:24px;margin-bottom:48px;flex-wrap:wrap}
+.section-index{font-family:var(--font-body);font-size:12px;color:#17191c;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;font-variant-numeric:tabular-nums}
+.site-header{position:sticky;top:0;z-index:100;background:rgba(250,249,245,0.96);border-bottom:1px solid var(--line)}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+.logo{font-family:var(--font-mono);font-size:14px;letter-spacing:0.02em;text-decoration:none;display:flex;flex-direction:column;line-height:1.2}
+.logo strong{color:var(--ink);font-family:var(--font-body);font-size:17px;font-weight:600}
+.logo span{color:var(--muted);font-size:11px}
+.nav-list{display:flex;align-items:center;gap:26px}
+.nav-list a{text-decoration:none;font-family:var(--font-body);font-size:14px;letter-spacing:0;text-transform:none;color:var(--muted);padding:0 2px;border-bottom:2px solid transparent;height:56px;display:inline-flex;align-items:center;transition:border-color var(--dur-fast) var(--ease),color var(--dur-fast) var(--ease)}
+.nav-list a:hover{color:var(--ink);border-bottom-color:transparent}
+.nav-list a.nav-cv{border:0;background:var(--ink);color:var(--paper);height:36px;padding:0 16px;border-radius:4px}
+.nav-list a.nav-cv:hover{background:#3d3d3a;color:var(--paper)}
+.nav-toggle{display:none;background:none;border:1px solid var(--line);color:var(--ink);width:40px;height:40px;align-items:center;justify-content:center;cursor:pointer}
+.nav-toggle-bars{position:relative;width:18px;height:12px}
+.nav-toggle-bars span{position:absolute;left:0;right:0;height:1.5px;background:var(--ink);transition:transform var(--dur-med) var(--ease),opacity var(--dur-med) var(--ease)}
+.nav-toggle-bars span:nth-child(1){top:0}
+.nav-toggle-bars span:nth-child(2){top:50%;margin-top:-0.75px}
+.nav-toggle-bars span:nth-child(3){bottom:0}
+.nav-toggle[aria-expanded="true"] .nav-toggle-bars span:nth-child(1){transform:translateY(5.25px) rotate(45deg)}
+.nav-toggle[aria-expanded="true"] .nav-toggle-bars span:nth-child(2){opacity:0}
+.nav-toggle[aria-expanded="true"] .nav-toggle-bars span:nth-child(3){transform:translateY(-5.25px) rotate(-45deg)}
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:13px;text-transform:uppercase;letter-spacing:0.04em;text-decoration:none;padding:13px 22px;border:1px solid var(--ink);border-radius:4px;color:var(--ink);transition:background var(--dur-fast) var(--ease),color var(--dur-fast) var(--ease)}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn-primary:hover{background:transparent;color:var(--accent)}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.data-table{width:100%;border-collapse:collapse;font-size:14px}
+.data-table th,.data-table td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line)}
+.data-table th:first-child,.data-table td:first-child{font-family:var(--font-mono);font-size:13px}
+.data-table thead th{font-family:var(--font-mono);font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);border-bottom:1px solid var(--ink)}
+.data-table tbody td{font-variant-numeric:tabular-nums}
+.data-table td.ok{color:#2e7d32;font-weight:600}
+.site-footer{border-top:1px solid var(--line);padding:32px 0}
+.site-footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-family:var(--font-mono);font-size:12px;color:var(--muted)}
+.page-hero{padding:56px 0 48px}
+.page-hero .dek{margin-top:20px;color:var(--muted);max-width:60ch;font-size:17px}
+.two-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}
+.breadcrumb{font-family:var(--font-mono);font-size:12px;color:var(--muted);text-decoration:none;display:inline-block;margin-bottom:24px}
+.breadcrumb:hover{color:var(--accent)}
+.process-list{counter-reset:step;display:flex;flex-direction:column}
+.process-list li{border-top:1px solid var(--line);padding:20px 0;display:grid;grid-template-columns:48px 1fr;gap:20px}
+.process-list li:last-child{border-bottom:1px solid var(--line)}
+.process-list li::before{counter-increment:step;content:counter(step,decimal-leading-zero);font-family:var(--font-mono);color:var(--accent);font-size:13px}
+.process-list p{color:var(--muted);font-size:14px}
+.pd-lede{max-width:62ch;color:var(--muted);font-size:14.5px;margin-bottom:36px;line-height:1.65}
+.a7 h1{margin:18px 0 20px;max-width:20ch;font-size:clamp(2.1rem,1.4rem + 3vw,3.4rem);line-height:1.04;letter-spacing:-0.025em;font-weight:300}
+.a7 h2{font-size:clamp(1.5rem,1.2rem + 1.2vw,2.1rem);line-height:1.15;letter-spacing:-0.015em;font-weight:300}
+.a7 h4{font-size:1.05rem;line-height:1.3;font-weight:600;margin:0 0 4px}
+.a7-plate{margin:0;align-self:center}
+.a7-plate figcaption{font-family:var(--font-mono);font-size:11px;color:var(--muted);margin-top:6px}
+.a7-facts{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:15px;line-height:1.6;color:var(--ink);max-width:56ch}
+.a7-fig{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px 0;margin:24px 0 8px;color:var(--ink);overflow-x:auto;-webkit-overflow-scrolling:touch}
+.a7-fig img{width:100%;height:auto;display:block}
+.a7-fig.dark{background:#0d1016;border:0;padding:0}
+/* Column widths follow the images' aspect ratios (16:10 and 3:4) so both render at the same height. */
+.a7-closeup{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,0.75fr);gap:20px;align-items:start;margin-top:24px}
+.a7-closeup .a7-fig{margin:0}
+@media (max-width:600px){.a7-closeup{grid-template-columns:minmax(0,1fr)}}
+.a7-cap{font-family:var(--font-mono);font-size:11px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.a7-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px 32px;margin-top:24px}
+.a7-card p{margin:0;color:var(--muted);font-size:15px;line-height:1.6}
+.a7-pair{position:relative;width:100%;max-width:520px;margin-left:auto;aspect-ratio:100/106}
+.a7-pair img{position:absolute;height:auto;border:1px solid var(--line)}
+.a7-pair .photo{left:0;top:0;width:44%;aspect-ratio:9/16;object-fit:cover}
+.a7-pair .chip{right:0;bottom:0;width:60%;background:#000}
+@media (max-width:1100px) and (min-width:921px){.nav-list{gap:18px}}
+@media (max-width:1024px){.two-col{grid-template-columns:minmax(0,1fr)}.a7-pair{max-width:480px;margin-left:0}}
+@media (max-width:920px){
+.nav-list{position:fixed;inset:68px 0 0 0;background:var(--paper);flex-direction:column;align-items:stretch;gap:0;padding:8px var(--gutter);transform:translateY(-8px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity var(--dur-med) var(--ease),transform var(--dur-med) var(--ease),visibility 0s linear var(--dur-med)}
+.nav-list.is-open{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0);transition:opacity var(--dur-med) var(--ease),transform var(--dur-med) var(--ease),visibility 0s linear 0s}
+.nav-list li{border-top:1px solid var(--line)}
+.nav-list a{padding:0;height:48px}
+.nav-toggle{display:inline-flex}
+}
+@media (max-width:768px){.section{padding:64px 0}}
+@media (max-width:680px){.data-table{font-size:12.5px}.data-table th,.data-table td{padding:9px 8px}}
+@media (max-width:480px){.section-head{flex-direction:column;gap:8px}}
+@media (prefers-reduced-motion:reduce){*{transition-duration:0.001ms !important;animation-duration:0.001ms !important}}
+.k3d{border:1px solid var(--line);background:#0d1016}
+.k3d-stage{position:relative;height:clamp(420px,56vw,680px);touch-action:none;overflow:hidden}
+.k3d-stage canvas{display:block;width:100%;height:100%;cursor:grab}
+.k3d-stage canvas:active{cursor:grabbing}
+.k3d-tags{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.k3d-tag{position:absolute;left:0;top:0;white-space:nowrap;font:500 11px/1.2 var(--font-mono);color:#e6e8ee;background:rgba(16,19,27,.82);border:1px solid #343c50;border-radius:4px;padding:2px 6px}
+.k3d-hud{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);pointer-events:none;color:#9aa3b5;font:12px/1.45 var(--font-body);background:rgba(16,19,27,.82);border:1px solid #343c50;border-radius:6px;padding:5px 9px}
+.k3d-hud b{color:#e6e8ee;font-weight:600}
+.k3d-levels{position:absolute;top:10px;left:10px;right:10px;display:flex;flex-wrap:wrap;gap:6px}
+.k3d-levels button{font:500 13px var(--font-body);min-height:36px;background:rgba(16,19,27,.86);color:#e6e8ee;border:1px solid #343c50;border-radius:5px;padding:6px 12px;cursor:pointer}
+.k3d-levels button[aria-pressed="false"]{color:#7d8597}
+.k3d-loadbox{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(320px,80%);color:#c8ccd6;font:12px/1.5 var(--font-mono);text-align:center}
+.k3d-loadbar{height:4px;background:#232a38;border-radius:2px;overflow:hidden;margin-bottom:8px}
+.k3d-loadbar i{display:block;height:100%;width:0;background:#e8a33d;transition:width .2s}
+.k3d-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px 28px;padding:16px;border-top:1px solid var(--line);background:var(--paper)}
+.k3d-ctl{display:flex;flex-direction:column;gap:8px;font-size:14px;min-width:0}
+.k3d-ctl small{color:var(--muted);font-size:12.5px;line-height:1.5}
+.k3d-h{display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:var(--font-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.k3d-h output{text-transform:none;letter-spacing:0;color:var(--ink)}
+.k3d-ctl input[type=range]{width:100%;min-height:32px;accent-color:var(--clay)}
+.k3d-ctl label{display:flex;align-items:center;gap:8px;min-height:32px;cursor:pointer}
+.k3d-ctl button{font:13px var(--font-body);min-height:32px;padding:4px 10px;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--ink);cursor:pointer}
+.k3d-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:0 18px}
+.k3d-row{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);min-height:40px}
+.k3d-row label{flex:1;min-width:0}
+.k3d-row span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.k3d-sw{flex:none;width:14px;height:14px;border-radius:3px;border:1px solid rgba(0,0,0,.25)}
+.k3d-refine{position:absolute;top:56px;right:10px;pointer-events:none;color:#c8ccd6;font:12px var(--font-mono);background:rgba(16,19,27,.82);border:1px solid #343c50;border-radius:4px;padding:3px 8px}
+.k3d-refine[hidden]{display:none}
+.k3d-nogl .k3d-loadbox{font-family:var(--font-body);font-size:14px}
+@media (max-width:720px){.k3d-panel{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="https://akln0401.github.io/portfolio/index.html">
+      <strong>Khoi Nguyen</strong>
+      <span>Digital IC / ASIC · EE, U of Manitoba</span>
+    </a>
+    <nav aria-label="Primary">
+      <ul class="nav-list" id="nav-list">
+        <li><a href="https://akln0401.github.io/portfolio/index.html#experience">Experience</a></li>
+        <li><a href="https://akln0401.github.io/portfolio/index.html#projects">Projects</a></li>
+        <li><a href="https://akln0401.github.io/portfolio/index.html#fabrication">Fabrication</a></li>
+        <li><a href="https://akln0401.github.io/portfolio/research.html">Research</a></li>
+        <li><a href="https://akln0401.github.io/portfolio/index.html#publications">Publications</a></li>
+        <li><a href="https://akln0401.github.io/portfolio/index.html#skills">Skills</a></li>
+        <li><a href="https://akln0401.github.io/portfolio/about.html">About</a></li>
+        <li><a href="https://akln0401.github.io/portfolio/index.html#contact">Contact</a></li>
+        <li><a class="nav-cv" href="https://akln0401.github.io/portfolio/assets/khoi-nguyen-cv.pdf">Résumé</a></li>
+      </ul>
+    </nav>
+    <button class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-list">
+      <span class="nav-toggle-bars"><span></span><span></span><span></span></span>
+    </button>
+  </div>
+</header>
+
+<main id="main" class="a7">
+  <section class="page-hero">
+    <div class="wrap two-col">
+      <div>
+        <a class="breadcrumb" href="https://akln0401.github.io/portfolio/index.html#projects">&larr; All projects</a>
+        <p class="label">Jane Street ASIC competition &middot; IHP CMOS5L &middot; 8x4 tiles &middot; Tiny Tapeout &middot; hardware frozen</p>
+        <h1>Nuntius: One Chip That Speaks Many Protocols</h1>
+        <p class="dek">Two 60&nbsp;MHz engines run protocols as firmware loaded over SPI, so a new protocol is a new program, not a new chip. Sprint, my host family's cat, is on the die.</p>
+        <p class="a7-facts">50 protocol families, 45 added with no hardware change. Random post-freeze trial: 3 of 3. Timing met at 60&nbsp;MHz (+1.096&nbsp;ns); DRC and LVS clean. Not manufactured yet.</p>
+        <p style="margin-top:24px;"><a class="btn btn-primary" href="https://github.com/AKLN0401/Nuntius">Source on GitHub</a> <a class="btn" href="#margin">Margin plots</a></p>
+      </div>
+      <figure class="a7-plate">
+        <div class="a7-pair">
+          <img class="photo" src="cat.jpg" width="1080" height="1920" alt="Photo of Sprint, my host family's cat">
+          <img class="chip" src="layout_cat.png" width="1000" height="1701" alt="The same cat as a dithered pattern in the chip's Metal2 layer, in copper, with KHOI NGUYEN in gold on Metal3 below it">
+        </div>
+        <figcaption>The photo, and the same picture drawn in the chip's Metal2 layer at the centre of the die</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="specs" style="border-top:none;">
+    <div class="wrap">
+      <div class="section-head"><h2>Specs</h2><span class="section-index">Overview</span></div>
+      <div class="two-col">
+        <div><div class="table-scroll"><table class="data-table">
+          <thead><tr><th colspan="2">Chip</th></tr></thead>
+          <tbody>
+            <tr><th>Process</th><td>IHP CMOS5L, Tiny Tapeout shuttle</td></tr>
+            <tr><th>Area</th><td>8x4 tiles</td></tr>
+            <tr><th>Top module</th><td><code>tt_um_akln0401_nuntius</code></td></tr>
+            <tr><th>Clock</th><td>60&nbsp;MHz; slow-corner setup +1.096&nbsp;ns, worst hold +0.078&nbsp;ns (fast corner)</td></tr>
+            <tr><th>Cells</th><td>24,036 standard cells at 41.3% utilization (53.3% with the SRAM macros)</td></tr>
+            <tr><th>Memory</th><td>Two 256-word SRAM macros, one instruction memory per engine</td></tr>
+            <tr><th>Host port</th><td>SPI mode 0, SCK up to 7.5&nbsp;MHz at 60&nbsp;MHz</td></tr>
+          </tbody>
+        </table></div></div>
+        <div><div class="table-scroll"><table class="data-table">
+          <thead><tr><th colspan="2">Engines</th></tr></thead>
+          <tbody>
+            <tr><th>Engines</th><td>2, cycle-exact, 11-opcode instruction set</td></tr>
+            <tr><th>Timing</th><td>One instruction per divider tick plus 0–31 delay ticks, so pin timing is exact and repeatable</td></tr>
+            <tr><th>Lane</th><td>One per engine: 32-bit shift register, bit timer with clock recovery, CRC unit (1–32 bits, any polynomial)</td></tr>
+            <tr><th>Line codes</th><td>8-state table-driven transducer; NRZI with stuffing, Manchester, biphase mark and CAN stuffing are table contents, not hardware</td></tr>
+            <tr><th>FIFOs</th><td>Transmit and receive per engine, 4 words each</td></tr>
+            <tr><th>Pins</th><td>Crossbar from each engine's 8 logical pins to 7 outputs and 8 bidirectional pads; 5 inputs</td></tr>
+          </tbody>
+        </table></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="wrap">
+      <div class="section-head"><h2>How it works</h2><span class="section-index">Operation</span></div>
+      <p class="pd-lede">Devices talk over wires using protocols: agreed rules for what the bits on the wire look like. UART, I2C, and USB are examples. Most chips build each protocol into their hardware. Nuntius builds in none; the microcontroller on the Tiny Tapeout demo board loads a program for the protocol it needs.</p>
+      <ol class="process-list">
+        <li><div><h4>Assemble</h4><p>A protocol is a text program. <code>sw/asm.py</code> turns it into instruction words.</p></div></li>
+        <li><div><h4>Load over SPI</h4><p>The host writes the words into the engine's instruction memory. The chip loses its program when deselected, so the host reloads it each time.</p></div></li>
+        <li><div><h4>Route the pins</h4><p>The crossbar registers connect the engine's logical pins to the pads the device is wired to.</p></div></li>
+        <li><div><h4>Set the rate and start</h4><p>The clock divider sets the bit time. At 60&nbsp;MHz and 115,200 baud, the UART example uses a divider of 130. The host writes data to the FIFO and starts the engine.</p></div></li>
+        <li><div><h4>Add a protocol</h4><p>Only 5 families were planned when the hardware was designed. The other 45, from UART and I2C to USB, which Linux accepts as a real 1.5 and 12&nbsp;Mbit/s device, and 10&nbsp;Mbit/s Ethernet, were added later as programs.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="waves">
+    <div class="wrap">
+      <div class="section-head"><h2>Waveforms</h2><span class="section-index">Surfer, RTL simulation</span></div>
+      <p class="pd-lede">Screenshots of the Surfer waveform viewer on simulations of the real hardware design: the chip's pins, and engine 0's program counter (pc_q) stepping through the program. The test bench clock is 20&nbsp;ns, so times here are 1.2 times longer than on the 60&nbsp;MHz chip. sigrok, an independent decoder, reads these simulations as the bytes named in each caption.</p>
+      <figure class="a7-fig dark"><img src="surfer_uart_tx_115200.png" alt="Surfer screenshot. UART: byte 0xA5 on uo_0; pc_q loops 04/05, one bit per loop" loading="lazy"></figure>
+      <p class="a7-cap">UART: byte 0xA5 on uo_0; pc_q loops 04/05, one bit per loop</p>
+      <figure class="a7-fig dark"><img src="surfer_i2c_400khz.png" alt="Surfer screenshot. I2C at 400 kHz: open-drain clock (line 1) and data (line 0); uio_oe drives low, uio_in is the wire" loading="lazy"></figure>
+      <p class="a7-cap">I2C at 400 kHz: open-drain clock (line 1) and data (line 0); uio_oe drives low, uio_in is the wire</p>
+      <figure class="a7-fig dark"><img src="surfer_spi_master_mode0.png" alt="Surfer screenshot. SPI mode 0: CS uo_2, clock uo_1, 0xA5 out on uo_0, 0x5A in on ui_in_3" loading="lazy"></figure>
+      <p class="a7-cap">SPI mode 0: CS uo_2, clock uo_1, 0xA5 out on uo_0, 0x5A in on ui_in_3</p>
+      <figure class="a7-fig dark"><img src="surfer_usb_tx.png" alt="Surfer screenshot. Low-speed USB: one data packet on D+ (uio_out_0) and D- (uio_out_1)" loading="lazy"></figure>
+      <p class="a7-cap">Low-speed USB: one data packet on D+ (uio_out_0) and D- (uio_out_1)</p>
+      <figure class="a7-fig dark"><img src="surfer_manchester_10mbit.png" alt="Surfer screenshot. Manchester (10BASE-T line code): pc_q stays at 01 while the lane's encoding table sends every bit" loading="lazy"></figure>
+      <p class="a7-cap">Manchester (10BASE-T line code): pc_q stays at 01 while the lane's encoding table sends every bit</p>
+    </div>
+  </section>
+
+  <section class="section" id="layout">
+    <div class="wrap">
+      <div class="section-head"><h2>Layout</h2><span class="section-index">LibreLane 3.1</span></div>
+      <p class="pd-lede">The full die. The two memory blocks (SRAMs) sit in the bottom corners. Sprint the cat is in the middle, drawn in the Metal2 layer, with the name on Metal3 under it.</p>
+      <figure class="a7-fig dark"><img src="layout_die.png" width="2000" height="1000" alt="Layout of the full Nuntius die: dense routing, two SRAM blocks in the bottom corners, and the cat art at the centre" loading="lazy"></figure>
+      <p class="a7-cap">Whole die. Along the bottom edge, between the SRAMs: "NUNTIUS JS PROTOCOL EMULATOR CHALLENGE 2027" on Metal3.</p>
+      <div class="a7-closeup">
+        <figure class="a7-fig dark" style="margin-top:0;"><img src="layout_cells.png" width="1600" height="1000" alt="Close-up of placed standard cells: rows of flip-flops and logic gates with power rails between the rows, layers above Metal1 hidden" loading="lazy"></figure>
+        <figure class="a7-fig dark" style="margin-top:0;"><img src="layout_nand2.png" width="900" height="1200" alt="One NAND2 gate: two red polysilicon gates crossing two PMOS transistors in the n-well at the top and two NMOS transistors at the bottom" loading="lazy"></figure>
+      </div>
+      <p class="a7-cap">Closer in. Left: placed flip-flops and gates with everything above Metal1 hidden; the horizontal bands are the power rails between cell rows. Right: one NAND2 gate. The red strips are the polysilicon gates, the two PMOS transistors sit in the n-well at the top, and the two NMOS transistors sit below.</p>
+    </div>
+  </section>
+
+  <section class="section" id="chip3d-section">
+    <div class="wrap">
+      <div class="section-head"><h2>3D model</h2><span class="section-index">GDS &rarr; 3D</span></div>
+      <p class="pd-lede">Every drawn layer of the chip, from the transistor active areas up to Metal4, including the standard cells, both SRAMs, and the cat. It is generated from the final GDS, with layer heights from the PDK, and is true to scale until you spread the layers apart.</p>
+      <div class="k3d" id="chip3d">
+        <div class="k3d-stage"><div class="k3d-tags"></div>
+          <div class="k3d-levels" role="group" aria-label="View"><button type="button" id="k3d-reset">Reset view</button><button type="button" id="k3d-top">Top view</button><button type="button" id="k3d-tags-btn" aria-pressed="true">Labels</button></div>
+          <div class="k3d-loadbox" id="k3d-loadbox"><div class="k3d-loadbar"><i id="k3d-load"></i></div><span id="k3d-load-txt">loading layout&hellip;</span></div>
+          <div class="k3d-hud"><b id="k3d-level"></b><br><span id="k3d-scale"></span></div>
+        </div>
+        <div class="k3d-panel">
+          <div class="k3d-ctl"><span class="k3d-h">Explode <output id="k3d-explode-out">off (true scale)</output></span><input type="range" id="k3d-explode" min="0" max="100" value="0" aria-label="Spread the layers apart">
+            <label><input type="checkbox" id="k3d-stretch"> Stretch heights &times;10</label>
+            <label><input type="checkbox" id="k3d-photo" checked> Photo mode (ray-traced look)</label>
+            <small>Drag to rotate &middot; scroll or pinch to zoom &middot; right-drag, shift-drag, or two-finger drag to pan</small></div>
+          <div class="k3d-ctl"><span class="k3d-h">Layers <button type="button" id="k3d-all">Show all</button></span><div class="k3d-list" id="k3d-layerlist"></div></div>
+        </div>
+      </div>
+    </div>
+    <script>
+    if (!(window.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports('importmap'))) {
+      document.getElementById('chip3d').classList.add('k3d-nogl');
+      document.querySelector('#chip3d .k3d-loadbar').style.display = 'none';
+      document.getElementById('k3d-load-txt').textContent = 'This browser is too old for the 3D view.';
+    }
+    </script>
+    <script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/addons/"}}</script>
+    <script type="module" src="chip3d/viewer.js"></script>
+  </section>
+
+  <section class="section" id="margin">
+    <div class="wrap">
+      <div class="section-head"><h2>Margin testing</h2><span class="section-index">Shmoo</span></div>
+      <div class="two-col">
+        <figure class="a7-fig" style="margin-top:0;"><img src="shmoo_uart.svg" width="564" height="426" alt="UART link shmoo plot: a grid of bit period against sample offset, with passing cells filled and the derived pass region drawn dashed" loading="lazy"></figure>
+        <div>
+          <p class="pd-lede">Because the program controls timing exactly, the chip can send bits a little too fast or too slow, or sample them early or late, and find where the other device stops working. The plot shows where a UART link passes and fails as the bit length (T) and the sampling time (S) change.</p>
+          <p class="pd-lede">The dashed boundary was calculated before measuring, and all 990 measured points fall on the correct side.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="power">
+    <div class="wrap">
+      <div class="section-head"><h2>Power</h2><span class="section-index">OpenSTA</span></div>
+      <div class="two-col">
+        <div>
+          <p class="pd-lede">Estimated from gate-level simulation of the final netlist: OpenSTA reads every signal change plus the extracted wire capacitance, at 1.2&nbsp;V, 25&nbsp;&deg;C, 60&nbsp;MHz. Core only, no pads.</p>
+          <p class="pd-lede">Most of the 14&nbsp;mW is the clock: all 3,166 flip-flops are clocked every cycle (about 10&nbsp;mW) and the clock tree takes 3.9&nbsp;mW. A protocol adds under 1&nbsp;mW, mostly instruction-memory reads, so clock gating is where the savings are.</p>
+        </div>
+        <div><div class="table-scroll"><table class="data-table">
+          <thead><tr><th>Protocol</th><th>Rate</th><th>Power</th><th>Above idle</th></tr></thead>
+          <tbody>
+            <tr><td>Idle</td><td></td><td>14.0&nbsp;mW</td><td></td></tr>
+            <tr><td>UART TX</td><td>115,200&nbsp;baud</td><td>14.8&nbsp;mW</td><td>+0.8</td></tr>
+            <tr><td>SPI mode 0</td><td></td><td>14.5&nbsp;mW</td><td>+0.5</td></tr>
+            <tr><td>I2C</td><td>400&nbsp;kHz</td><td>14.5&nbsp;mW</td><td>+0.5</td></tr>
+            <tr><td>USB TX</td><td>1.5&nbsp;Mbit/s</td><td>14.1&nbsp;mW</td><td>+0.1</td></tr>
+            <tr><td>Manchester</td><td>10&nbsp;Mbit/s</td><td>14.0&nbsp;mW</td><td>+0.0</td></tr>
+          </tbody>
+        </table></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="verification">
+    <div class="wrap">
+      <div class="section-head"><h2>Verification</h2><span class="section-index">Signoff</span></div>
+      <p class="pd-lede">The chip has not been manufactured yet, so every result here comes from simulation, mathematical proof, or analysis tools. The model is a Python simulator of the chip that is exact to the clock cycle (the ISS); the RTL is the hardware description in SystemVerilog.</p>
+      <div class="table-scroll"><table class="data-table">
+        <thead><tr><th>Check</th><th>Result</th></tr></thead>
+        <tbody>
+          <tr><th>Tests comparing each block, and the whole chip, against the model</th><td class="ok">0 mismatches</td></tr>
+          <tr><th>Bugs inserted on purpose, to see if the tests catch them</th><td>741 of 776 caught; the other 35 checked by hand and cannot change any output</td></tr>
+          <tr><th>Formal proofs for every possible input</th><td>Host port and FIFO proved; lane proved except one 8-cycle check and its timer and counter values</td></tr>
+          <tr><th>Encoding tables</th><td class="ok">7 of 7 library tables proved</td></tr>
+          <tr><th>Protocol tests</th><td>50 families; 586 tests on the model and 291 on the RTL give the same results; sigrok decodes 48 of 50 test waveforms it supports</td></tr>
+          <tr><th>Unmodified software using the simulated chip</th><td>OpenOCD (JTAG); Linux sets up the USB device over USB/IP and finds it by Ethernet ARP</td></tr>
+          <tr><th>Random three-protocol trial</th><td class="ok">3 of 3 pass</td></tr>
+          <tr><th>Lines and branches reached by the 29 tests of test.py</th><td>96.1 % and 93.6 %</td></tr>
+          <tr><th>Gate netlist matches the RTL (eqy)</th><td>551 of 552 parts proved, none different; the last (1,045 output bits) is checked by simulation only</td></tr>
+          <tr><th>Gate-level simulation with slowest-case delays</th><td class="ok">29 of 29 tests of test.py pass</td></tr>
+          <tr><th>Timing at 60&nbsp;MHz, slowest corner</th><td class="ok">+1.096 ns to spare; no layout rule errors (DRC), layout matches circuit (LVS); 3,830 max-slew warnings, not counted as failures by Tiny Tapeout</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <section class="section" id="tools">
+    <div class="wrap">
+      <div class="section-head"><h2>Tools</h2><span class="section-index">Flow</span></div>
+      <div class="a7-grid">
+        <div class="a7-card"><h4>SystemVerilog</h4><p>The chip's hardware description, block by block.</p></div>
+        <div class="a7-card"><h4>Python</h4><p>The cycle-exact chip model, the assembler, the encoding-table prover, and the margin tester.</p></div>
+        <div class="a7-card"><h4>Verilator</h4><p>Lint, and line and branch coverage of the RTL tests.</p></div>
+        <div class="a7-card"><h4>Icarus Verilog</h4><p>RTL simulation, and gate-level simulation with slowest-case delays.</p></div>
+        <div class="a7-card"><h4>cocotb</h4><p>Protocol tests that run the same scenario on the model and the RTL.</p></div>
+        <div class="a7-card"><h4>LibreLane, OpenROAD, Yosys, KLayout, Magic</h4><p>Synthesis, place and route, timing, DRC, and LVS from RTL to layout.</p></div>
+        <div class="a7-card"><h4>Formal verification</h4><p>Unbounded proofs of the SPI port, FIFO, and lane, and netlist equivalence with eqy.</p></div>
+        <div class="a7-card"><h4>sigrok</h4><p>Independent decoding of the chip's pin waveforms.</p></div>
+        <div class="a7-card"><h4>IHP CMOS5L</h4><p>The process the chip is laid out in, through Tiny Tapeout.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><h2>Next</h2><span class="section-index">Roadmap</span></div>
+      <ol class="process-list">
+        <li><div><h4>Design, verification, layout</h4><p>Done: RTL, tests, proofs, and local signoff above. The hardware is frozen at tag <code>hw-freeze</code>.</p></div></li>
+        <li><div><h4>Repository and CI</h4><p>Public repository. The Tiny Tapeout CI run of the current floorplan is pending; <code>hw-freeze</code> moves to it once that run passes.</p></div></li>
+        <li><div><h4>FPGA build</h4><p>Planned: run the chip in hardware before silicon.</p></div></li>
+        <li><div><h4>Bring-up on silicon</h4><p>After fabrication: the same protocol programs against real devices, and margin measurements of real links.</p></div></li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>&copy; <span data-year>2026</span> Khoi Nguyen. Standard cells and SRAM shown: IHP PDK Authors, <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>.</span>
+    <span><a href="https://akln0401.github.io/portfolio/index.html#contact" style="text-decoration:none;">Get in touch &rarr;</a></span>
+  </div>
+</footer>
+
+<script>
+{
+  const toggle = document.querySelector(".nav-toggle");
+  const navList = document.querySelector(".nav-list");
+  const close = () => { navList.classList.remove("is-open"); toggle.setAttribute("aria-expanded", "false"); };
+  toggle.addEventListener("click", () => {
+    const isOpen = navList.classList.toggle("is-open");
+    toggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+  });
+  navList.querySelectorAll("a").forEach((link) => link.addEventListener("click", close));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && navList.classList.contains("is-open")) { close(); toggle.focus(); }
+  });
+  document.querySelector("[data-year]").textContent = new Date().getFullYear();
+}
+</script>
