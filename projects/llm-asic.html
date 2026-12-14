@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>LLM ASIC: a Chip That Writes Stories — Khoi Nguyen</title>
+<meta name="description" content="A 180 nm chip with a small language model wired into its logic: no external memory for the weights and no multiplying by them. Built on the wafer.space template; passes its precheck. Not manufactured yet." />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="canonical" href="https://akln0401.github.io/portfolio/projects/llm-asic.html" />
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png" />
+<meta name="theme-color" content="#f4f2ed" />
+<meta name="author" content="Khoi Nguyen" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Khoi Nguyen — Engineering Portfolio" />
+<meta property="og:title" content="LLM ASIC: a Chip That Writes Stories — Khoi Nguyen" />
+<meta property="og:description" content="A 180 nm chip with a small language model wired into its logic: no external memory for the weights and no multiplying by them. Built on the wafer.space template; passes its precheck. Not manufactured yet." />
+<meta property="og:url" content="https://akln0401.github.io/portfolio/projects/llm-asic.html" />
+<meta property="og:image" content="https://akln0401.github.io/portfolio/assets/og/llm-asic.png?v=20261213" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:alt" content="Layout of the LLM ASIC in three colour versions" />
+<meta property="og:locale" content="en_CA" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="LLM ASIC: a Chip That Writes Stories — Khoi Nguyen" />
+<meta name="twitter:description" content="A 180 nm chip with a small language model wired into its logic: no external memory for the weights and no multiplying by them. Built on the wafer.space template; passes its precheck. Not manufactured yet." />
+<meta name="twitter:image" content="https://akln0401.github.io/portfolio/assets/og/llm-asic.png?v=20261213" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../css/style.css?v=20261125b" />
+<style>
+.a7 { --a7-text: #17191c;  }
+
+.a7 h1 { margin: 6px 0 20px; font-size: clamp(2.1rem, 1.4rem + 3vw, 3.4rem); line-height: 1.04; letter-spacing: -0.025em; font-weight: 300; }
+.a7 h2 { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.1rem); line-height: 1.15; letter-spacing: -0.015em; font-weight: 300; }
+.a7 h4 { font-size: 1.05rem; line-height: 1.3; font-weight: 600; margin: 0 0 4px; }
+.a7 .prose p, .a7 .pd-lede { line-height: 1.65; }
+.a7 .section-index { color: var(--a7-text); }
+.a7-plate { margin: 0; align-self: center; }
+.a7-plate svg, .a7-plate img { width: 100%; height: auto; display: block; }
+.a7-plate figcaption { font-family: var(--font-mono); font-size: 11px; color: var(--muted); margin-top: 6px; }
+.a7-facts { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.6; color: var(--ink); max-width: 56ch; }
+.a7-fig { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 20px 0; margin: 24px 0 8px; color: var(--ink); overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.a7-fig svg { width: 100%; min-width: 640px; height: auto; display:block; }
+.a7-fig img { width: 100%; height: auto; display:block; }
+.a7-fig:focus-visible { outline: 2px solid var(--a7-text); outline-offset: 2px; }
+.a7-cap { font-family: var(--font-mono); font-size: 11px; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; }
+.a7-photos { display:grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); gap: 20px; }
+.a7-photos .a7-fig { border: 0; padding: 0; background: #000; }
+.a7-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap: 28px 32px; margin-top: 24px; }
+.a7-card p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.6; }
+.a7-pnr th, .a7-pnr td { text-align: left; }
+.a7-pnr td.ok { color: #2e7d32; font-weight: 600; }
+.a7-pnr td.num, .a7-pnr th.num { text-align: right; }
+.a7-status { display:block; font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--a7-text); margin-bottom: 6px; }
+.a7 .llm-out { margin: 0 0 28px; padding: 28px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-family: var(--font-display); font-size: clamp(1.4rem, 1.1rem + 1.4vw, 2rem); line-height: 1.35; font-weight: 300; max-width: none; }
+.a7 .llm-note { margin-top: 28px; font-size: 14px; color: var(--muted); }
+.c3d-ctl { padding: 14px 16px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.c3d-ctl > span { display: flex; justify-content: space-between; font: 500 11px/1.4 var(--font-mono); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+.c3d-ctl output { color: var(--ink); font-weight: 600; text-transform: none; }
+.c3d-ctl select, .c3d-ctl button { font: 14px var(--font-body); padding: 5px 8px; border: 1px solid var(--line); background: #fff; color: var(--ink); }
+.c3d-ctl button { cursor: pointer; margin: 0 4px 4px 0; }
+.c3d-ctl input[type=range] { width: 100%; accent-color: #17191c; min-height: 28px; }
+.c3d-ctl label { display: block; font-size: 14px; line-height: 1.7; cursor: pointer; }
+.k3d { border: 1px solid var(--line); margin: 24px 0 8px; background: #0d1016; }
+.k3d-stage { position: relative; height: clamp(460px, 62vw, 700px); touch-action: none; }
+@media (min-width: 1280px) { .a7 .k3d { width: min(1480px, 100vw - 140px); position: relative; left: 50%; transform: translateX(-50%); } }
+.k3d-trap { position: absolute; inset: 0; overflow-y: scroll; overscroll-behavior: contain; scrollbar-width: none; }
+.k3d-trap::-webkit-scrollbar { display: none; }
+.k3d-trap canvas { display: block; position: sticky; top: 0; width: 100%; height: 100%; cursor: grab; }
+.k3d-trap div { height: 2px; }
+.k3d-stage canvas:active { cursor: grabbing; }
+.k3d-tags { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.k3d-tag { position: absolute; left: 0; top: 0; white-space: nowrap; font: 500 11px/1.2 var(--font-mono); color: #e6e8ee; background: rgba(16,19,27,.82); border: 1px solid #343c50; border-radius: 4px; padding: 2px 6px; }
+.k3d-tag.hl { border-color: #e8a33d; color: #ffd28a; }
+.k3d-hud { position: absolute; left: 10px; bottom: 10px; max-width: calc(100% - 20px); pointer-events: none; color: #9aa3b5; font: 12px/1.45 var(--font-body); background: rgba(16,19,27,.82); border: 1px solid #343c50; border-radius: 6px; padding: 5px 9px; }
+.k3d-hud b { color: #e6e8ee; font-weight: 600; }
+.k3d-levels { position: absolute; top: 10px; left: 10px; display: flex; flex-wrap: wrap; gap: 4px; }
+.k3d-levels button { font: 500 12px var(--font-body); background: rgba(16,19,27,.86); color: #e6e8ee; border: 1px solid #343c50; border-radius: 5px; padding: 5px 10px; cursor: pointer; }
+.k3d-levels button[aria-pressed="true"] { background: #e6e8ee; color: #0d1016; }
+.k3d-panel { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); border-top: 1px solid var(--line); background: var(--paper); }
+.k3d-panel .c3d-ctl label { display: block; font-size: 14px; line-height: 1.7; }
+.k3d-nogl .k3d-stage::after { content: "The 3D view needs WebGL, which this browser has turned off."; position: absolute; inset: 0; display: grid; place-items: center; color: #c8ccd6; }
+.k3d-logic button { font: 14px var(--font-body); padding: 5px 10px; border: 1px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; margin: 0 4px 4px 0; }
+.k3d-logic button[aria-pressed="true"] { background: #17191c; color: #fff; }
+.k3d-loadbox { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(320px, 80%); color: #c8ccd6; font: 12px var(--font-mono); text-align: center; }
+.k3d-loadbar { height: 4px; background: #232a38; border-radius: 2px; overflow: hidden; margin-bottom: 8px; }
+.k3d-loadbar i { display: block; height: 100%; width: 0; background: #e8a33d; transition: width .2s; }
+.k3d-layers { display: grid; grid-template-columns: repeat(3, auto); gap: 0 12px; }
+.k3d-layers label { font-size: 13px !important; }
+.c3d-ctl small { display: block; color: var(--muted); font-size: 12px; margin-top: 6px; line-height: 1.45; }
+.llm-live { border: 1px solid var(--line); background: #0d1016; margin: 24px 0 0; }
+.llm-live canvas { display: block; width: 100%; height: 730px; }
+.ll-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 20px; padding: 12px 16px; border-top: 1px solid #232a38; color: #c8cedb; font: 14px/1.4 var(--font-body); }
+.ll-say { flex: 1 1 300px; min-height: 1.4em; }
+.ll-count { color: #8892a6; margin-right: 10px; font-size: 13px; }
+.ll-ctl button { font: 500 13px var(--font-body); background: #171d29; color: #e6e8ee; border: 1px solid #343c50; border-radius: 5px; padding: 6px 12px; margin: 2px 0 2px 4px; cursor: pointer; }
+.ll-ctl button[aria-pressed="true"] { background: #e6e8ee; color: #0d1016; }
+#llm-text { min-height: 4.2em; overflow-wrap: anywhere; }
+@media (max-width: 800px) { .llm-live canvas { height: 820px; } .ll-say { min-height: 2.8em; } #llm-text { min-height: 6.5em; } }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="../index.html">
+      <strong>Khoi Nguyen</strong>
+      <span>Digital IC / ASIC · EE, U of Manitoba</span>
+    </a>
+    <nav aria-label="Primary">
+      <ul class="nav-list" id="nav-list">
+        <li><a href="../index.html#experience">Experience</a></li>
+        <li><a href="../index.html#projects">Projects</a></li>
+        <li><a href="../index.html#fabrication">Fabrication</a></li>
+        <li><a href="../research.html">Research</a></li>
+        <li><a href="../index.html#publications">Publications</a></li>
+        <li><a href="../index.html#skills">Skills</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+        <li><a class="nav-cv" href="../assets/khoi-nguyen-cv.pdf">Résumé</a></li>
+      </ul>
+    </nav>
+    <button class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-list">
+      <span class="nav-toggle-bars"><span></span><span></span><span></span></span>
+    </button>
+  </div>
+</header>
+
+<main id="main" class="a7">
+  <section class="page-hero">
+    <div class="wrap two-col">
+      <div>
+        <a class="breadcrumb" href="../index.html#projects">&larr; All projects</a>
+        <p class="label">Language model &middot; GF180MCU 180&nbsp;nm &middot; Built on the wafer.space template &middot; Passes the wafer.space precheck</p>
+        <h1>LLM ASIC: a Chip That Writes Stories</h1>
+        <div class="stat-row" style="margin:28px 0;grid-template-columns:repeat(2,1fr);">
+          <div class="stat-tile"><span class="stat-num">2.6&nbsp;M</span><span class="stat-lab">Transistors, MOS capacitors included</span></div>
+          <div class="stat-tile"><span class="stat-num">64&nbsp;&micro;J</span><span class="stat-lab">Energy per token (1 token = 1 character)</span></div>
+          <div class="stat-tile"><span class="stat-num">4,250</span><span class="stat-lab">Characters written per second</span></div>
+          <div class="stat-tile"><span class="stat-num">0</span><span class="stat-lab">External memory chips needed</span></div>
+        </div>
+        <p class="dek">Give it the start of a story and it keeps writing. There is no AI model to load: everything it learned is built into the circuit.</p>
+        <p class="a7-facts">One joule, about the energy needed to lift an apple one metre, is enough for roughly 15,000 characters. Speed and energy are from simulation at 33.3&nbsp;MHz.</p>
+        <p style="margin-top:24px;"><a class="btn btn-primary" href="#views">Explore it in 3D</a> <a class="btn" href="#why">Why it is better</a> <a class="btn" href="#tapeout">Tape-out status</a></p>
+      </div>
+      <figure class="a7-plate"><img src="../assets/llm/die.webp" alt="Full layout of the LLM ASIC: logic in the centre, eight SRAM blocks down each side, and a ring of I/O pads around the edge" width="1000" height="1303" style="max-width:440px;margin:0 auto;"><figcaption style="max-width:440px;margin:6px auto 0;">The full chip layout, 3.93&nbsp;&times;&nbsp;5.12&nbsp;mm, drawn from the final GDS file</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="section" id="views" style="border-top:none;">
+    <div class="wrap">
+      <div class="section-head"><h2>3D model</h2><span class="section-index">GDS &rarr; 3D</span></div>
+      <p class="pd-lede">This is the finished layout at true scale, with every wire, cell, and transistor. Scroll toward any point to zoom in, or use the buttons. Close up, click a transistor to see its size. <b>Explode</b> pulls the layers apart at any zoom level.</p>
+      <div class="k3d" id="chip3d" data-base="../assets/llm/chip3d/">
+        <div class="k3d-stage"><div class="k3d-tags"></div>
+          <div class="k3d-levels" role="group" aria-label="Zoom level">
+            <button data-lv="chip" aria-pressed="true">Chip</button><button data-lv="band">Cells</button><button data-lv="wiring">Wiring</button><button data-lv="cell">Clock buffer</button><button data-lv="fet">Transistor</button>
+          </div>
+          <div class="k3d-loadbox" id="k3d-loadbox"><div class="k3d-loadbar"><i id="k3d-load"></i></div><span id="k3d-load-txt">loading layout…</span></div>
+          <div class="k3d-hud"><b id="k3d-level"></b><br><span id="k3d-scale"></span></div>
+        </div>
+        <div class="k3d-panel">
+          <div class="c3d-ctl"><span>Explode <output id="k3d-explode-out">0%</output></span><input type="range" id="k3d-explode" min="0" max="100" value="0" aria-label="Explode the layers">
+            <span style="margin-top:10px;">Gate opacity <output id="k3d-gate-out">55%</output></span><input type="range" id="k3d-gate" min="0" max="100" value="55" aria-label="Gate opacity"></div>
+          <div class="c3d-ctl k3d-logic"><span>Clock</span><button id="k3d-pulse">Clock pulse</button><button id="k3d-auto" aria-pressed="false">Auto clock</button>
+            <label style="margin-top:8px;"><input type="checkbox" id="k3d-clock" checked> Show clock tree</label><small id="k3d-clockinfo"></small></div>
+          <div class="c3d-ctl"><span>Layers</span><div class="k3d-layers">
+            <label><input type="checkbox" data-show="M5" checked> M5</label><label><input type="checkbox" data-show="M4" checked> M4</label><label><input type="checkbox" data-show="M3" checked> M3</label>
+            <label><input type="checkbox" data-show="M2" checked> M2</label><label><input type="checkbox" data-show="M1" checked> M1</label><label><input type="checkbox" data-show="vias" checked> vias</label>
+            <label><input type="checkbox" data-show="cells" checked> cells</label><label><input type="checkbox" data-show="fill" checked> fillers</label><label><input type="checkbox" data-show="back" checked> silicon</label></div>
+            <label style="margin-top:6px;"><input type="checkbox" id="k3d-upper"> keep upper metals when zoomed in</label><button id="k3d-tags-btn" aria-pressed="true" style="margin-top:6px;">Labels</button>
+            <small>Drag to rotate &middot; scroll or pinch to zoom toward the cursor &middot; right-drag or shift-drag to pan</small></div>
+        </div>
+      </div>
+      <p class="fig-note">Drawn from the final GDS: each cell type is stored once and placed where the layout places it, so you can zoom into any transistor on the chip. The download is about 17&nbsp;MB and the view needs WebGL. The clock pulse follows the real order of the clock tree but is slowed down. In clocked cells, red is 5&nbsp;V, blue is 0&nbsp;V, and a bright channel means that transistor is on.</p>
+    </div>
+  </section>
+
+  <section class="section" id="layout">
+    <div class="wrap">
+      <div class="section-head"><h2>Layout</h2><span class="section-index">GENUS &middot; INNOVUS &middot; KLAYOUT</span></div>
+      <p class="pd-lede">The same chip at three scales. (a) The whole chip, with each block marked. (b) The attention block, then a 30&nbsp;&times;&nbsp;30&nbsp;&micro;m spot inside it, where single logic cells are visible. (c) The whole chip in layer colours.</p>
+      <figure class="a7-plate" style="margin-top:24px;"><a href="../assets/llm/figure.webp"><img src="../assets/llm/figure.webp" alt="Three-panel layout figure. Panel a: grey chip with labelled blocks, weight ROM at the top, RMSNorm and embeddings below it, matrix times vector, quantizer and output in the middle, attention at the bottom, and KV cache down both sides. Panel b: zoom into attention and single logic cells. Panel c: full chip in colour." width="2600" height="1827" loading="lazy" decoding="async"></a><figcaption>Drawn from the final GDS file. Click to enlarge.</figcaption></figure>
+      <h3 style="margin-top:40px;">The chip in Innovus</h3>
+      <p class="pd-lede">Innovus is the tool that places the cells and draws the wires.</p>
+      <div class="a7-photos" style="margin-top:28px;align-items:start;">
+        <figure class="a7-plate" style="align-self:start;"><a href="../assets/llm/innovus-floorplan.webp"><img src="../assets/llm/innovus-floorplan.webp" alt="Innovus floorplan view: pad ring around the edge, eight SRAM blocks down the left side and eight down the right, and the core area for logic in pink between them" width="812" height="1046" loading="lazy" decoding="async"></a><figcaption>Floorplan. The pads form the outer ring, the 16 blocks down the sides are the SRAMs (KV cache), and the area between them is for the logic.</figcaption></figure>
+        <figure class="a7-plate" style="align-self:start;"><a href="../assets/llm/innovus-routed.webp"><img src="../assets/llm/innovus-routed.webp" alt="Innovus view after routing: dense red and yellow metal wires cover the core, with power lines crossing the SRAM blocks on both sides" width="812" height="1046" loading="lazy" decoding="async"></a><figcaption>After routing. The wire colours show the metal layers.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="renders">
+    <div class="wrap">
+      <div class="section-head"><h2>Ray-traced from the same layout</h2><span class="section-index">GDS &rarr; RENDER</span></div>
+      <p class="pd-lede">These are computer renders, not photographs. The glass-like insulator between the wires is left out, and the colours are chosen for looks.</p>
+      <figure class="a7-plate" style="margin-top:24px;"><a href="../assets/llm/3d-city.webp"><img src="../assets/llm/3d-city.webp" alt="Low-angle 3D render across the chip: thin signal wires in the foreground, wide power bars above them, and the pad ring in the distance" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>Looking across the weight ROM towards the pad ring. The wide bars on top carry power; the thin lines below carry signals.</figcaption></figure>
+      <div class="a7-photos" style="margin-top:28px;align-items:start;">
+        <figure class="a7-plate" style="align-self:start;"><a href="../assets/llm/3d-corner.webp"><img src="../assets/llm/3d-corner.webp" alt="3D render from above: SRAM on the left, logic wiring in the centre, pad ring at the top" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>From above, near the top-left corner. Left: KV cache SRAM. Centre: weight ROM. Top: pad ring.</figcaption></figure>
+        <figure class="a7-plate" style="align-self:start;"><a href="../assets/llm/3d-macro.webp"><img src="../assets/llm/3d-macro.webp" alt="Close-up 3D render of stacked metal wires crossing at right angles, joined by small vertical posts" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>Close-up where the SRAM meets the logic. Wires on neighbouring layers mostly cross at right angles, and small vertical posts (vias) join them.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="output">
+    <div class="wrap">
+      <div class="section-head"><h2>Watch it write</h2><span class="section-index">LIVE IN YOUR BROWSER</span></div>
+      <p class="pd-lede">This is the same model that is built into the chip, running now on this page. It writes one character at a time: attention looks back at the text, the network mixes the numbers, and one symbol is picked.</p>
+      <div class="llm-live" id="llm-live">
+        <canvas role="img" aria-label="Animation of the language model writing. Arcs link the newest character to the earlier characters it pays attention to, and signals move through two layers of neurons to the next character."></canvas>
+        <div class="ll-bar"><span class="ll-say">&nbsp;</span><span class="ll-ctl"><span class="ll-count"></span><button type="button" class="ll-play">Pause</button><button type="button" class="ll-slow" aria-pressed="false">Slow motion</button><button type="button" class="ll-next">Next story</button></span></div>
+      </div>
+      <blockquote class="llm-out" id="llm-text">Once upon a time, there was a big toy ling together. After all loved it soon some bug at his figh</blockquote>
+      <p class="pd-lede">Nothing is corrected. The model learned from TinyStories, a set of short children&rsquo;s stories. It picks up spelling, spaces and story openings, but it is too small to keep a plot.</p>
+      <p class="llm-note"><b>How to read it.</b> Each arc colour is one of the four attention heads, and a thicker arc means more attention. Dots are the model&rsquo;s numbers: orange is positive, blue is negative, brighter is larger. Lines are the strongest connections at that moment; the rest are not drawn. In the last grid, a brighter square is a more likely character and the white one was picked. The bar chart shows the chances of the most likely ones (softmax, at the chip&rsquo;s fixed setting). This model predicts characters, not whole words. &#8629; is a new line, &middot; is a space, and &#9656; marks the start of a story. The page does the same whole-number arithmetic as the chip, and its five stories match the reference model character for character. It is slowed down: the chip writes about 4,250 characters per second.</p>
+    </div>
+  </section>
+
+  <section class="section" id="why">
+    <div class="wrap">
+      <div class="section-head"><h2>Why this chip is better</h2><span class="section-index">FOR THIS ONE JOB</span></div>
+      <p class="pd-lede">A language model is mostly a long list of fixed numbers called <b>weights</b>. To write one character, a computer fetches the weights, multiplies them by its data, and adds up the results. This chip makes each of those steps cheaper.</p>
+      <div class="a7-grid">
+        <div class="a7-card"><h4>1. No fetching</h4><span class="a7-status">98,304 weights in the logic</span><p>A normal processor reads weights from a separate memory chip, which costs time and energy. Here they are wired into logic gates, so the chip needs no external memory.</p></div>
+        <div class="a7-card"><h4>2. No multiplying by weights</h4><span class="a7-status">Only &minus;1, 0 or +1</span><p>Multiplying by +1 means add, by &minus;1 means subtract, and by 0 means skip. Adders are much smaller than multipliers, so the chip handles 64 weights every clock cycle.</p></div>
+        <div class="a7-card"><h4>3. No repeating work</h4><span class="a7-status">About 12&times; fewer cycles</span><p>The chip stores its notes on earlier characters in 8&nbsp;KB of on-chip memory. With 16 characters already read, the next one takes 4,319 cycles. Reading 16 characters from the start takes 52,923.</p></div>
+      </div>
+
+      <div class="table-scroll" style="margin-top:40px;"><table class="data-table a7-pnr">
+        <thead><tr><th></th><th>General-purpose processor</th><th>This chip</th></tr></thead>
+        <tbody>
+          <tr><th>Where the weights are</th><td>In memory, fetched when needed</td><td>In the circuit, always there</td></tr>
+          <tr><th>Maths for one weight</th><td>Multiply, then add</td><td>Add, subtract or skip</td></tr>
+          <tr><th>Space for 98,304 weights</th><td>393&nbsp;KB as 32-bit numbers</td><td>25&nbsp;KB at 2 bits each (16&times; less)</td></tr>
+          <tr><th>Changing the model</th><td>Load a new file</td><td>Make a new chip</td></tr>
+          <tr><th>Model size</th><td>Can be very large</td><td>Fixed and tiny</td></tr>
+        </tbody>
+      </table></div>
+      <p class="pd-lede" style="margin-top:24px;"><b>The trade-off.</b> The last two rows are the price. Simple weights also make the model less accurate: its test error (validation loss, lower is better) is 1.31, against 1.07 for the same-size model with full-precision weights. I have not measured this chip against another processor, so &ldquo;better&rdquo; here means less work per character, not a speed record.</p>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="wrap">
+      <div class="section-head"><h2>How it writes one character</h2><span class="section-index">OPERATION</span></div>
+      <div class="a7-fig" tabindex="0" role="region" aria-label="Block diagram, scrolls sideways on small screens" style="background:#fff;padding:20px;margin-bottom:8px;"><a href="../assets/llm/block-diagram.svg"><img src="../assets/llm/block-diagram.svg" style="min-width:820px;" width="1230" height="800" alt="Block diagram. Host to SPI to text window to embeddings to register x to RMSNorm to output, which sends the new character back. RMSNorm, quantizer and attention feed one matrix times vector unit through a multiplexer. Its results go to a buffer and quantizer, then attention, or are added to register x."></a></div>
+      <p class="llm-note" style="margin:0 0 32px;">Block diagram, simplified from the hardware code (RTL). One matrix unit does all the weight calculations, so data goes around the loop several times per character. Not drawn: the output block also reads the character table to score the symbols.</p>
+      <ol class="process-list">
+        <li><div><h4>Send the text</h4><p>A small computer sends up to 32 starting characters over SPI, a simple serial connection.</p></div></li>
+        <li><div><h4>Turn characters into numbers</h4><p>Each character becomes a list of 64 numbers (an <b>embedding</b>), read from a table built into the chip.</p></div></li>
+        <li><div><h4>Look back</h4><p>The <b>attention</b> block decides which earlier characters matter most for the next one.</p></div></li>
+        <li><div><h4>Combine</h4><p>The weights mix this information into a new list of 64 numbers. Steps 3 and 4 run twice, because the model has two layers.</p></div></li>
+        <li><div><h4>Pick the next character</h4><p>The chip scores all 64 symbols it knows and picks one at random, favouring high scores. It adds that character to the text and starts again.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="blocks">
+    <div class="wrap">
+      <div class="section-head"><h2>What each block does</h2><span class="section-index">LABELS IN PANEL A</span></div>
+      <p class="pd-lede">These are the blocks marked in panel (a) of the <a href="#layout">layout figure</a>, in the order a character first meets them.</p>
+      <div class="a7-grid">
+        <div class="a7-card"><h4>SPI</h4><span class="a7-status">The door</span><p>Receives the starting text from the host computer and sends back each new character, one bit at a time.</p></div>
+        <div class="a7-card"><h4>Embeddings</h4><span class="a7-status">Character &rarr; 64 numbers</span><p>Two built-in tables: one for which character it is, one for its position in the text. The chip adds the two rows together.</p></div>
+        <div class="a7-card"><h4>RMSNorm</h4><span class="a7-status">Volume control</span><p>Rescales the 64 numbers to a standard size, so they do not grow too large or fade away between steps.</p></div>
+        <div class="a7-card"><h4>Weight ROM</h4><span class="a7-status">What the model learned</span><p>Holds all 98,304 weights as fixed logic, in 8 slices. Together the slices give out 64 weights every clock cycle.</p></div>
+        <div class="a7-card"><h4>Matrix &times; vector</h4><span class="a7-status">The main calculator</span><p>Takes 64 weights and 64 numbers, adds, subtracts or skips each number, and sums them into one result. It repeats this for every row of weights.</p></div>
+        <div class="a7-card"><h4>Quantizer</h4><span class="a7-status">16 bits &rarr; 8 bits</span><p>Rounds results to 8-bit numbers that share one scale. Smaller numbers need less memory and smaller circuits.</p></div>
+        <div class="a7-card"><h4>Attention, 4 heads</h4><span class="a7-status">Looks back at the text</span><p>Compares the current character with the earlier ones, gives each a score, and blends their information so that high scores count more. Four heads do this separately, so each can look for a different pattern.</p></div>
+        <div class="a7-card"><h4>KV cache</h4><span class="a7-status">Short-term memory</span><p>16 SRAMs, 8&nbsp;KB in total. For each character they store a key (used to find it) and a value (the information it carries), so attention does not recompute them.</p></div>
+        <div class="a7-card"><h4>Output, sampler</h4><span class="a7-status">Picks the character</span><p>Scores all 64 symbols, then makes a weighted random choice with an on-chip random number generator. It can also always take the top score.</p></div>
+        <div class="a7-card"><h4>Buffers and control</h4><span class="a7-status">Not marked in the figure</span><p>Buffers hold numbers between steps. The control logic starts each block in the right order.</p></div>
+        <div class="a7-card"><h4>Pad ring</h4><span class="a7-status">74 pads</span><p>The metal contacts around the edge. They connect power, the clock, reset and SPI to the outside world.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="transistor">
+    <div class="wrap">
+      <div class="section-head"><h2>One transistor up close</h2><span class="section-index">NMOS &middot; 5 V</span></div>
+      <p class="pd-lede">A transistor is a switch. A voltage on the gate pulls electrons under it, which connects the source to the drain. This one is the lower half of an inverter in the attention block. Its gate is 0.60&nbsp;&micro;m long and 0.82&nbsp;&micro;m wide.</p>
+      <div class="a7-photos" style="margin-top:24px;align-items:start;">
+        <figure class="a7-plate" style="align-self:start;"><a href="../assets/llm/transistor.webp"><img src="../assets/llm/transistor.webp" alt="3D render of one NMOS transistor: a red polysilicon gate crossing green n+ silicon, with a tall contact post on the source and one on the drain" width="1440" height="900" loading="lazy" decoding="async"></a><figcaption>The transistor as drawn in the final layout, ray traced from the GDS. Red: gate. Green: n+ silicon. Posts: contacts up to metal&nbsp;1, which is lifted away here.</figcaption></figure>
+        <figure class="a7-plate" style="align-self:start;"><a href="../assets/llm/nmos-cross-section.svg"><img src="../assets/llm/nmos-cross-section.svg" alt="Textbook cross-section of an NMOS transistor: gate over thin gate oxide, n+ source and drain in p-type silicon, and the channel between them" width="800" height="500" loading="lazy" decoding="async"></a><figcaption>The same kind of transistor cut from the side, as in a textbook. Not to scale.</figcaption></figure>
+      </div>
+      <p class="pd-lede" style="margin-top:24px;"><b>Why is it bigger than 180&nbsp;nm?</b> 180&nbsp;nm is the name of the process: the thinnest gate-layer line it can print. This chip runs at 5&nbsp;V, and a higher voltage needs a longer gate. For 5&nbsp;V, the design rules allow no gate shorter than 0.60&nbsp;&micro;m (NMOS) or 0.50&nbsp;&micro;m (PMOS). This inverter uses exactly those minimum lengths, measured in the final layout.</p>
+    </div>
+  </section>
+
+  <section class="section" id="tapeout">
+    <div class="wrap">
+      <div class="section-head"><h2>Built to be manufactured</h2><span class="section-index">WAFER.SPACE 1X1 SLOT</span></div>
+      <p class="pd-lede"><a href="https://wafer.space">wafer.space</a> puts many people&rsquo;s chips on shared wafers, which makes a small run affordable. This chip starts from their <a href="https://github.com/wafer-space/gf180mcu-project-template">project template</a>, so its size, pad ring and file format already match what they accept. Sending a finished layout to be made is called a <b>tape-out</b>.</p>
+      <div class="a7-grid">
+        <div class="a7-card"><h4>Right size and pads</h4><span class="a7-status">Template</span><p>The die is 3.932&nbsp;&times;&nbsp;5.122&nbsp;mm, a full 1x1 slot, with the template&rsquo;s 74-pad ring. Only the inside is custom.</p></div>
+        <div class="a7-card"><h4>Finished layout file</h4><span class="a7-status">Seal ring and fill included</span><p>The protective edge (seal ring) and the filler metal are added with the official wafer.space tools.</p></div>
+        <div class="a7-card"><h4>Official precheck</h4><span class="a7-status">Passed, 12 December 2026</span><p>wafer.space&rsquo;s own checking program ran on the final layout and completed successfully, with 0 KLayout rule violations. A second tool, Magic, gives warnings about metal slots in the pad ring, which do not block the precheck.</p></div>
+      </div>
+      <p class="pd-lede" style="margin-top:28px;"><b>Left before sending it.</b> Add the real project ID and rerun the precheck, confirm the slot, and finish the last timing and power-supply checks listed under <a href="#specs">Specs and checks</a>.</p>
+    </div>
+  </section>
+
+  <section class="section" id="specs">
+    <div class="wrap">
+      <div class="section-head"><h2>Specs and checks</h2><span class="section-index">DECEMBER 2026</span></div>
+      <div class="two-col" style="align-items:start;">
+        <div class="table-scroll"><table class="data-table a7-pnr">
+          <thead><tr><th colspan="2">Chip</th></tr></thead>
+          <tbody>
+            <tr><th>Process</th><td>GF180MCU, 180&nbsp;nm, 5&nbsp;V, 5 metal layers</td></tr>
+            <tr><th>Size</th><td>3.932&nbsp;&times;&nbsp;5.122&nbsp;mm, 74 pads</td></tr>
+            <tr><th>Transistors</th><td>2,562,120 in total: logic 822,132, flip-flops 469,740, SRAM 478,928, pads 10,010, and MOS capacitors 781,310 (transistor structures used as capacitors to steady the supply)</td></tr>
+            <tr><th>Model</th><td>Transformer, 2 layers, 4 attention heads, 104,768 parameters</td></tr>
+            <tr><th>Text</th><td>64 symbols; looks back at most 32 characters</td></tr>
+            <tr><th>Clock</th><td>33.3&nbsp;MHz (30&nbsp;ns)</td></tr>
+            <tr><th>Speed</th><td>About 4,250 characters/s, averaged over 500 simulated characters, including SPI</td></tr>
+            <tr><th>Power</th><td>368&nbsp;mW writing, 131&nbsp;mW idle (estimates at 25&nbsp;&deg;C, 5&nbsp;V)</td></tr>
+            <tr><th>Energy</th><td>64.4&nbsp;&micro;J per token: 368&nbsp;mW for 175&nbsp;&micro;s, including SPI. This is steady writing; when its 32-character window fills, the chip rereads the last 16 characters, which costs extra</td></tr>
+          </tbody>
+        </table></div>
+        <div class="table-scroll"><table class="data-table a7-pnr">
+          <thead><tr><th>Check</th><th>Result</th></tr></thead>
+          <tbody>
+            <tr><th>Same output as the software model</th><td class="ok">500 of 500 characters match (RTL simulation)</td></tr>
+            <tr><th>Final netlist with gate delays</th><td class="ok">Short tests pass at 3 corners</td></tr>
+            <tr><th>Netlist equals the RTL (LEC)</th><td class="ok">0 differences; SRAMs not opened</td></tr>
+            <tr><th>Manufacturing rules (KLayout DRC)</th><td class="ok">0 violations</td></tr>
+            <tr><th>wafer.space precheck</th><td class="ok">Completed successfully</td></tr>
+            <tr><th>Layout equals the netlist (LVS)</th><td class="ok">Match; SRAMs and pads not opened</td></tr>
+            <tr><th>Timing at 30&nbsp;ns</th><td>Met, with only 0.005&nbsp;ns to spare (estimate, typical wires)</td></tr>
+            <tr><th>Still to do</th><td>Timing with best and worst wires, supply voltage drop, SPI input timing, slow signals on some SRAM inputs at the fast corner</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <p class="llm-note">All results are from simulation and layout tools. The chip has not been manufactured or fully signed off.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>&copy; <span data-year>2026</span> Khoi Nguyen</span>
+    <span><a href="../index.html#contact" style="text-decoration:none;">Get in touch &rarr;</a></span>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+<script src="../assets/llm/live-model.js"></script>
+<script src="../assets/llm/chip3d/viewer.js"></script>
+</body>
+</html>

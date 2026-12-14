@@ -264,6 +264,23 @@
           <span class="proj-go">Case study &rarr;</span>
         </a>
 
+        <a class="proj has-media" href="projects/llm-asic.html">
+          <figure class="proj-media is-plate"><img src="assets/llm/die.webp" width="1000" height="1303" loading="lazy" decoding="async" alt="Full layout of the LLM ASIC: logic in the centre, SRAM blocks down both sides, and a ring of I/O pads" /></figure>
+          <div class="proj-head">
+            <span class="proj-num">06</span>
+            <h3>LLM ASIC: a Chip That Writes Stories</h3>
+            <span class="proj-cat">Synthesis &middot; Place-and-route &middot; Verification &middot; wafer.space template</span>
+          </div>
+          <p class="proj-sum">Give this 180&nbsp;nm chip the start of a story and it keeps writing: 2.6 million transistors (MOS capacitors included) with a small language model built into the circuit. Its weights are only &minus;1, 0 or +1, so the chip needs no external memory for them and never multiplies by them. Built on the wafer.space template for a full 1x1 slot.</p>
+          <dl class="proj-spec">
+            <div><dt>Technology</dt><dd>GF180MCU 180&nbsp;nm &middot; 3.93&nbsp;&times;&nbsp;5.12&nbsp;mm &middot; 33.3&nbsp;MHz</dd></div>
+            <div><dt>Tools</dt><dd>Genus &middot; Innovus &middot; Conformal &middot; Xcelium &middot; KLayout</dd></div>
+            <div><dt>Simulated</dt><dd>~4,250 characters/s &middot; 64&nbsp;&micro;J per character &middot; 500 of 500 match the software model</dd></div>
+            <div><dt>Status</dt><dd>wafer.space precheck passed &middot; final signoff checks left &middot; not manufactured yet</dd></div>
+          </dl>
+          <span class="proj-go">Case study &rarr;</span>
+        </a>
+
         <!-- HIDDEN for now (12 nm NVDLA); restore by removing this comment wrapper
         <a class="proj has-media" href="projects/nvdla.html">
           <figure class="proj-media is-sheet"><img src="assets/cards/nvdla.webp" width="1400" height="1237" loading="lazy" decoding="async" alt="Planned NVDLA floorplan drawn to scale: partition C with two mirrored SRAM banks on top, partition O in the middle, P and A below, and the two mirrored CMAC partitions along the sides" /></figure>
