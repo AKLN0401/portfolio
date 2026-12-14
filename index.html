@@ -141,6 +141,23 @@
       </div>
 
       <div class="proj-list">
+        <a class="proj has-media" href="projects/llm-asic.html">
+          <figure class="proj-media is-plate"><img src="assets/llm/die.webp" width="1000" height="1303" loading="lazy" decoding="async" alt="Full layout of the LLM ASIC: logic in the centre, SRAM blocks down both sides, and a ring of I/O pads" /></figure>
+          <div class="proj-head">
+            <span class="proj-num">01</span>
+            <h3>LLM ASIC: a Chip That Writes Stories</h3>
+            <span class="proj-cat">Synthesis &middot; Place-and-route &middot; Verification &middot; wafer.space template</span>
+          </div>
+          <p class="proj-sum">Give this 180&nbsp;nm chip the start of a story and it keeps writing: 2.6 million transistors (MOS capacitors included) with a small language model built into the circuit. Its weights are only &minus;1, 0 or +1, so the chip needs no external memory for them and never multiplies by them. Built on the wafer.space template for a full 1x1 slot.</p>
+          <dl class="proj-spec">
+            <div><dt>Technology</dt><dd>GF180MCU 180&nbsp;nm &middot; 3.93&nbsp;&times;&nbsp;5.12&nbsp;mm &middot; 33.3&nbsp;MHz</dd></div>
+            <div><dt>Tools</dt><dd>Genus &middot; Innovus &middot; Conformal &middot; Xcelium &middot; KLayout</dd></div>
+            <div><dt>Simulated</dt><dd>~4,250 characters/s &middot; 64&nbsp;&micro;J per character &middot; 500 of 500 match the software model</dd></div>
+            <div><dt>Status</dt><dd>wafer.space precheck passed &middot; final signoff checks left &middot; not manufactured yet</dd></div>
+          </dl>
+          <span class="proj-go">Case study &rarr;</span>
+        </a>
+
         <!-- HIDDEN for now (7nm NVDLA); restore by removing this comment wrapper
         <a class="proj" href="projects/nvdla-asap7.html">
           <div class="proj-head">
@@ -162,7 +179,7 @@
         <a class="proj has-media" href="projects/nuntius/index.html">
           <figure class="proj-media is-plate"><img src="projects/nuntius/layout_die.png" width="2000" height="1000" loading="lazy" decoding="async" alt="Layout of the full Nuntius die: dense routing, two SRAM blocks in the bottom corners, and the cat art at the centre" /></figure>
           <div class="proj-head">
-            <span class="proj-num">01</span>
+            <span class="proj-num">02</span>
             <h3>Nuntius: One Chip That Speaks Many Protocols</h3>
             <span class="proj-cat">RTL &middot; Verification &middot; Place-and-route &middot; Tiny Tapeout &middot; Jane Street ASIC competition</span>
           </div>
@@ -198,7 +215,7 @@
         <a class="proj has-media" href="projects/gaa-sysarray.html">
           <figure class="proj-media is-plate"><img src="assets/gaa/chip3d.webp" width="1190" height="700" loading="lazy" decoding="async" alt="ibex_npu_top rendered in 3D from the routed GDS: the CPU cell band on top, two SRAM macros and the systolic-array macro along the bottom" /></figure>
           <div class="proj-head">
-            <span class="proj-num">02</span>
+            <span class="proj-num">03</span>
             <h3>RISC-V + INT8 Systolic Array on a CFET PDK</h3>
             <span class="proj-cat">RTL &middot; Synthesis &middot; Hierarchical P&amp;R &middot; Signoff &middot; In progress</span>
           </div>
@@ -215,7 +232,7 @@
         <a class="proj has-media" href="projects/glove.html">
           <figure class="proj-media"><img src="assets/glove/09_printing_photo.webp" width="933" height="1400" loading="lazy" decoding="async" style="object-position:50% 62%" alt="The Voltera NOVA printing serpentine sensor traces onto film" /></figure>
           <div class="proj-head">
-            <span class="proj-num">03</span>
+            <span class="proj-num">04</span>
             <h3>Tap-to-Click Glove, Printed Sensors</h3>
             <span class="proj-cat">Printed electronics &middot; ECE 4600 capstone &middot; In progress</span>
           </div>
@@ -232,7 +249,7 @@
         <a class="proj has-media" href="projects/npu-tapeout.html">
           <figure class="proj-media is-sheet"><img src="assets/npu/gds.webp" width="1400" height="968" loading="lazy" decoding="async" alt="Top-down KLayout view of the final NPU tile GDS, all layers in SKY130 colours" /></figure>
           <div class="proj-head">
-            <span class="proj-num">04</span>
+            <span class="proj-num">05</span>
             <h3>One-Tile int4 NPU (2x2 MAC Array) for Tiny Tapeout</h3>
             <span class="proj-cat">RTL &middot; Verification &middot; Place-and-route &middot; Tiny Tapeout &middot; Design complete</span>
           </div>
@@ -250,7 +267,7 @@
         <a class="proj has-media" href="projects/mems-switch.html">
           <figure class="proj-media is-sheet"><img src="assets/mems/fig3-fabricated.webp" width="438" height="341" loading="lazy" decoding="async" alt="Photograph of the fabricated printed switch on polyimide, with the switch at the centre and printed contact pads, 5 mm scale bar" /></figure>
           <div class="proj-head">
-            <span class="proj-num">05</span>
+            <span class="proj-num">06</span>
             <h3>Printed Flexible Lorentz-Force MEMS Switch with Electrostatic Hold-Down</h3>
             <span class="proj-cat">MEMS &middot; Printed electronics &middot; Published, EUROSENSORS 2026</span>
           </div>
@@ -260,23 +277,6 @@
             <div><dt>Tools</dt><dd>COMSOL &middot; Voltera NOVA &middot; O<sub>2</sub> RIE</dd></div>
             <div><dt>Simulated</dt><dd>120&nbsp;mA &rarr; ~110&nbsp;&micro;m &middot; 33&nbsp;Hz &middot; 0.018&nbsp;N/m</dd></div>
             <div><dt>Measured</dt><dd>Repeatable switching &middot; hold-down releases at 28&nbsp;V</dd></div>
-          </dl>
-          <span class="proj-go">Case study &rarr;</span>
-        </a>
-
-        <a class="proj has-media" href="projects/llm-asic.html">
-          <figure class="proj-media is-plate"><img src="assets/llm/die.webp" width="1000" height="1303" loading="lazy" decoding="async" alt="Full layout of the LLM ASIC: logic in the centre, SRAM blocks down both sides, and a ring of I/O pads" /></figure>
-          <div class="proj-head">
-            <span class="proj-num">06</span>
-            <h3>LLM ASIC: a Chip That Writes Stories</h3>
-            <span class="proj-cat">Synthesis &middot; Place-and-route &middot; Verification &middot; wafer.space template</span>
-          </div>
-          <p class="proj-sum">Give this 180&nbsp;nm chip the start of a story and it keeps writing: 2.6 million transistors (MOS capacitors included) with a small language model built into the circuit. Its weights are only &minus;1, 0 or +1, so the chip needs no external memory for them and never multiplies by them. Built on the wafer.space template for a full 1x1 slot.</p>
-          <dl class="proj-spec">
-            <div><dt>Technology</dt><dd>GF180MCU 180&nbsp;nm &middot; 3.93&nbsp;&times;&nbsp;5.12&nbsp;mm &middot; 33.3&nbsp;MHz</dd></div>
-            <div><dt>Tools</dt><dd>Genus &middot; Innovus &middot; Conformal &middot; Xcelium &middot; KLayout</dd></div>
-            <div><dt>Simulated</dt><dd>~4,250 characters/s &middot; 64&nbsp;&micro;J per character &middot; 500 of 500 match the software model</dd></div>
-            <div><dt>Status</dt><dd>wafer.space precheck passed &middot; final signoff checks left &middot; not manufactured yet</dd></div>
           </dl>
           <span class="proj-go">Case study &rarr;</span>
         </a>
