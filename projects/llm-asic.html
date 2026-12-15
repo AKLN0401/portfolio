@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<title>LLM ASIC: a Chip That Writes Stories — Khoi Nguyen</title>
+<title>AIsopos: a Chip That Writes Stories — Khoi Nguyen</title>
 <meta name="description" content="A 180 nm chip with a small language model wired into its logic: no external memory for the weights and no multiplying by them. Built on the wafer.space template; passes its precheck. Not manufactured yet." />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="canonical" href="https://akln0401.github.io/portfolio/projects/llm-asic.html" />
@@ -13,19 +13,19 @@
 <meta name="author" content="Khoi Nguyen" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Khoi Nguyen — Engineering Portfolio" />
-<meta property="og:title" content="LLM ASIC: a Chip That Writes Stories — Khoi Nguyen" />
+<meta property="og:title" content="AIsopos: a Chip That Writes Stories — Khoi Nguyen" />
 <meta property="og:description" content="A 180 nm chip with a small language model wired into its logic: no external memory for the weights and no multiplying by them. Built on the wafer.space template; passes its precheck. Not manufactured yet." />
 <meta property="og:url" content="https://akln0401.github.io/portfolio/projects/llm-asic.html" />
-<meta property="og:image" content="https://akln0401.github.io/portfolio/assets/og/llm-asic.png?v=20261213" />
+<meta property="og:image" content="https://akln0401.github.io/portfolio/assets/og/llm-asic.png?v=20261214" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:type" content="image/png" />
-<meta property="og:image:alt" content="Layout of the LLM ASIC in three colour versions" />
+<meta property="og:image:alt" content="The name AIsopos next to the chip pulled apart into its layers" />
 <meta property="og:locale" content="en_CA" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="LLM ASIC: a Chip That Writes Stories — Khoi Nguyen" />
+<meta name="twitter:title" content="AIsopos: a Chip That Writes Stories — Khoi Nguyen" />
 <meta name="twitter:description" content="A 180 nm chip with a small language model wired into its logic: no external memory for the weights and no multiplying by them. Built on the wafer.space template; passes its precheck. Not manufactured yet." />
-<meta name="twitter:image" content="https://akln0401.github.io/portfolio/assets/og/llm-asic.png?v=20261213" />
+<meta name="twitter:image" content="https://akln0401.github.io/portfolio/assets/og/llm-asic.png?v=20261214" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
@@ -39,6 +39,7 @@
 .a7 .prose p, .a7 .pd-lede { line-height: 1.65; }
 .a7 .section-index { color: var(--a7-text); }
 .a7-plate { margin: 0; align-self: center; }
+.a7-ai { background: linear-gradient(90deg, #6834d6, #0068e0, #00928c); -webkit-background-clip: text; background-clip: text; color: transparent; font-weight: 500; }
 .a7-plate svg, .a7-plate img { width: 100%; height: auto; display: block; }
 .a7-plate figcaption { font-family: var(--font-mono); font-size: 11px; color: var(--muted); margin-top: 6px; }
 .a7-facts { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.6; color: var(--ink); max-width: 56ch; }
@@ -136,7 +137,7 @@
       <div>
         <a class="breadcrumb" href="../index.html#projects">&larr; All projects</a>
         <p class="label">Language model &middot; GF180MCU 180&nbsp;nm &middot; Built on the wafer.space template &middot; Passes the wafer.space precheck</p>
-        <h1>LLM ASIC: a Chip That Writes Stories</h1>
+        <h1><span class="a7-ai">AI</span>sopos: a Chip That Writes Stories</h1>
         <div class="stat-row" style="margin:28px 0;grid-template-columns:repeat(2,1fr);">
           <div class="stat-tile"><span class="stat-num">2.6&nbsp;M</span><span class="stat-lab">Transistors, MOS capacitors included</span></div>
           <div class="stat-tile"><span class="stat-num">64&nbsp;&micro;J</span><span class="stat-lab">Energy per token (1 token = 1 character)</span></div>
@@ -147,7 +148,7 @@
         <p class="a7-facts">One joule, about the energy needed to lift an apple one metre, is enough for roughly 15,000 characters. Speed and energy are from simulation at 33.3&nbsp;MHz.</p>
         <p style="margin-top:24px;"><a class="btn btn-primary" href="#views">Explore it in 3D</a> <a class="btn" href="#why">Why it is better</a> <a class="btn" href="#tapeout">Tape-out status</a></p>
       </div>
-      <figure class="a7-plate"><img src="../assets/llm/die.webp" alt="Full layout of the LLM ASIC: logic in the centre, eight SRAM blocks down each side, and a ring of I/O pads around the edge" width="1000" height="1303" style="max-width:440px;margin:0 auto;"><figcaption style="max-width:440px;margin:6px auto 0;">The full chip layout, 3.93&nbsp;&times;&nbsp;5.12&nbsp;mm, drawn from the final GDS file</figcaption></figure>
+      <figure class="a7-plate"><img src="../assets/llm/aisopos-tweezers-white.webp" alt="The AIsopos die held in tweezers, in rainbow colours from light diffracted by its wires: logic in the centre, eight SRAM blocks down each side, and a ring of I/O pads around the edge" width="1000" height="1250" style="max-width:440px;margin:0 auto;"><figcaption style="max-width:440px;margin:6px auto 0;">Render from the final layout, 3.93&nbsp;&times;&nbsp;5.12&nbsp;mm; the colours are light diffracted by its wires. The chip is not made yet</figcaption></figure>
     </div>
   </section>
 
@@ -172,11 +173,12 @@
             <label><input type="checkbox" data-show="M5" checked> M5</label><label><input type="checkbox" data-show="M4" checked> M4</label><label><input type="checkbox" data-show="M3" checked> M3</label>
             <label><input type="checkbox" data-show="M2" checked> M2</label><label><input type="checkbox" data-show="M1" checked> M1</label><label><input type="checkbox" data-show="vias" checked> vias</label>
             <label><input type="checkbox" data-show="cells" checked> cells</label><label><input type="checkbox" data-show="fill" checked> fillers</label><label><input type="checkbox" data-show="back" checked> silicon</label></div>
-            <label style="margin-top:6px;"><input type="checkbox" id="k3d-upper"> keep upper metals when zoomed in</label><button id="k3d-tags-btn" aria-pressed="true" style="margin-top:6px;">Labels</button>
+            <label style="margin-top:6px;"><input type="checkbox" id="k3d-photo" checked> studio lamps from far away</label>
+            <label><input type="checkbox" id="k3d-upper"> keep upper metals when zoomed in</label><button id="k3d-tags-btn" aria-pressed="true" style="margin-top:6px;">Labels</button>
             <small>Drag to rotate &middot; scroll or pinch to zoom toward the cursor &middot; right-drag or shift-drag to pan</small></div>
         </div>
       </div>
-      <p class="fig-note">Drawn from the final GDS: each cell type is stored once and placed where the layout places it, so you can zoom into any transistor on the chip. The download is about 17&nbsp;MB and the view needs WebGL. The clock pulse follows the real order of the clock tree but is slowed down. In clocked cells, red is 5&nbsp;V, blue is 0&nbsp;V, and a bright channel means that transistor is on.</p>
+      <p class="fig-note">Drawn from the final GDS: each cell type is stored once and placed where the layout places it, so you can zoom into any transistor on the chip. From far away the chip is shown under two fixed studio lamps, as in the renders below: the colours are light diffracted by the wires, computed from the layout for every viewing angle, so they change as you turn it. The download is about 27&nbsp;MB and the view needs WebGL. The clock pulse follows the real order of the clock tree but is slowed down. In clocked cells, red is 5&nbsp;V, blue is 0&nbsp;V, and a bright channel means that transistor is on.</p>
     </div>
   </section>
 
@@ -197,7 +199,8 @@
   <section class="section" id="renders">
     <div class="wrap">
       <div class="section-head"><h2>Ray-traced from the same layout</h2><span class="section-index">GDS &rarr; RENDER</span></div>
-      <p class="pd-lede">These are computer renders, not photographs. The glass-like insulator between the wires is left out, and the colours are chosen for looks.</p>
+      <figure class="a7-plate" style="margin-top:24px;"><a href="../assets/llm/aisopos-exploded-layers.webp"><img src="../assets/llm/aisopos-exploded-layers.webp" alt="AIsopos pulled apart into its layers: the finished die with rainbow diffraction colours on top, then metal 5, metal 4 and 3, metal 2 and 1, and the transistors, each labelled" width="2400" height="1350" loading="lazy" decoding="async"></a><figcaption>The layers pulled apart. The colours of the finished die are computed from the layout: light from two studio lamps diffracted by its wires.</figcaption></figure>
+      <p class="pd-lede" style="margin-top:28px;">The renders below are computer renders, not photographs. The glass-like insulator between the wires is left out, and the colours are chosen for looks.</p>
       <figure class="a7-plate" style="margin-top:24px;"><a href="../assets/llm/3d-city.webp"><img src="../assets/llm/3d-city.webp" alt="Low-angle 3D render across the chip: thin signal wires in the foreground, wide power bars above them, and the pad ring in the distance" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>Looking across the weight ROM towards the pad ring. The wide bars on top carry power; the thin lines below carry signals.</figcaption></figure>
       <div class="a7-photos" style="margin-top:28px;align-items:start;">
         <figure class="a7-plate" style="align-self:start;"><a href="../assets/llm/3d-corner.webp"><img src="../assets/llm/3d-corner.webp" alt="3D render from above: SRAM on the left, logic wiring in the centre, pad ring at the top" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>From above, near the top-left corner. Left: KV cache SRAM. Centre: weight ROM. Top: pad ring.</figcaption></figure>
@@ -300,7 +303,8 @@
         <div class="a7-card"><h4>Finished layout file</h4><span class="a7-status">Seal ring and fill included</span><p>The protective edge (seal ring) and the filler metal are added with the official wafer.space tools.</p></div>
         <div class="a7-card"><h4>Official precheck</h4><span class="a7-status">Passed, 12 December 2026</span><p>wafer.space&rsquo;s own checking program ran on the final layout and completed successfully, with 0 KLayout rule violations. A second tool, Magic, gives warnings about metal slots in the pad ring, which do not block the precheck.</p></div>
       </div>
-      <p class="pd-lede" style="margin-top:28px;"><b>Left before sending it.</b> Add the real project ID and rerun the precheck, confirm the slot, and finish the last timing and power-supply checks listed under <a href="#specs">Specs and checks</a>.</p>
+      <figure class="a7-plate" style="margin-top:28px;"><a href="../assets/llm/wafer-space-marks.webp"><img src="../assets/llm/wafer-space-marks.webp" alt="Two close-ups of the chip corners: the wafer.space rocket logo in the top-left corner, and the QR code and ID marks in the bottom-left corner of one metal layer" width="1620" height="800" loading="lazy" decoding="async"></a><figcaption>Marks from the wafer.space template, rendered from the final layout. Left: the rocket logo in the top-left corner. Right: the QR code and ID marks in the bottom-left corner, on one of the separated metal layers.</figcaption></figure>
+      <p class="pd-lede" style="margin-top:28px;"><b>Ready for a shuttle once funded.</b> Because the chip is built on the wafer.space template, the layout is already in the form their shuttle accepts. When there is funding for a slot, it can go on the next wafer.space run after the last steps: add the real project ID and rerun the precheck, and finish the remaining timing and power-supply checks listed under <a href="#specs">Specs and checks</a>.</p>
     </div>
   </section>
 
@@ -350,6 +354,6 @@
 
 <script src="../js/main.js"></script>
 <script src="../assets/llm/live-model.js"></script>
-<script src="../assets/llm/chip3d/viewer.js?v=20261213b"></script>
+<script src="../assets/llm/chip3d/viewer.js?v=20261214"></script>
 </body>
 </html>
