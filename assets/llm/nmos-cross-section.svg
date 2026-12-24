@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500" font-family="'Times New Roman', 'Liberation Serif', Times, serif" fill="#111"><title>Cross-section of an NMOS transistor, not to scale</title><rect width="800" height="500" fill="#fff"/><rect x="40" y="290" width="720" height="190" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="400" y="440" font-size="19" text-anchor="middle" >p-type silicon (body)</text>
+<path d="M130,290 H310 V335 Q310,365 280,365 H160 Q130,365 130,335 Z" fill="#cfcfcf" stroke="#111" stroke-width="1.6"/>
+<text x="220" y="335" font-size="19" text-anchor="middle" font-weight="bold">n+</text>
+<path d="M490,290 H670 V335 Q670,365 640,365 H520 Q490,365 490,335 Z" fill="#cfcfcf" stroke="#111" stroke-width="1.6"/>
+<text x="580" y="335" font-size="19" text-anchor="middle" font-weight="bold">n+</text>
+<rect x="300" y="278" width="200" height="12" fill="#fff" stroke="#111" stroke-width="1.6"/>
+<rect x="300" y="205" width="200" height="73" fill="#9a9a9a" stroke="#111" stroke-width="1.6"/>
+<text x="400" y="248" font-size="17" text-anchor="middle" font-weight="bold">gate (polysilicon)</text>
+<rect x="190" y="160" width="60" height="130" fill="#e4e4e4" stroke="#111" stroke-width="1.6"/>
+<rect x="550" y="160" width="60" height="130" fill="#e4e4e4" stroke="#111" stroke-width="1.6"/>
+<path d="M312,297 H488" stroke="#111" stroke-width="4" stroke-dasharray="4 5"/>
+<path d="M220,160 V120" fill="none" stroke="#111" stroke-width="1.4"/>
+<path d="M580,160 V120" fill="none" stroke="#111" stroke-width="1.4"/>
+<path d="M400,205 V120" fill="none" stroke="#111" stroke-width="1.4"/>
+<circle cx="220" cy="115" r="5" fill="#fff" stroke="#111" stroke-width="1.6"/>
+<text x="220" y="98" font-size="19" text-anchor="middle" font-style="italic">source</text>
+<circle cx="400" cy="115" r="5" fill="#fff" stroke="#111" stroke-width="1.6"/>
+<text x="400" y="98" font-size="19" text-anchor="middle" font-style="italic">gate voltage</text>
+<circle cx="580" cy="115" r="5" fill="#fff" stroke="#111" stroke-width="1.6"/>
+<text x="580" y="98" font-size="19" text-anchor="middle" font-style="italic">drain</text>
+<path d="M400,300 V385" fill="none" stroke="#111" stroke-width="1.4"/>
+<text x="400" y="403" font-size="16" text-anchor="middle" font-style="italic">channel: current flows here</text>
+<path d="M500,284 L518,158" fill="none" stroke="#111" stroke-width="1.4"/>
+<text x="517" y="150" font-size="16" text-anchor="middle" font-style="italic">gate oxide</text>
+<path d="M190,220 H120" fill="none" stroke="#111" stroke-width="1.4"/>
+<text x="114" y="225" font-size="16" text-anchor="end" font-style="italic">contact</text>
+<path d="M300,192 V176 M500,192 V176 M300,184 H388 M412,184 H500" fill="none" stroke="#111" stroke-width="1.4"/>
+<text x="345" y="174" font-size="16" text-anchor="middle" >L = 0.60 µm</text></svg>
