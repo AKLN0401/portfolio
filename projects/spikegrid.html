@@ -535,7 +535,7 @@
           <g font-size="13"><text x="298" y="112">Train on every image, once</text><text x="456" y="92">Train only on mistakes</text></g>
         </svg>
       </figure>
-      <p class="fig-note">Each dot is a simulated test on 359 images not used in training. All weights and spike counts matched the software model. In that model, different training orders gave 87 to 89&nbsp;% for the better way and 70 to 80&nbsp;% for the first.</p>
+      <p class="fig-note">Each dot is a simulated test on 359 images not used in training. All weights and spike counts matched the software model. In that model, different training orders gave 86 to 89&nbsp;% for the better way and 70 to 80&nbsp;% for the first.</p>
       <details class="sg-more"><summary>The numbers as a table</summary>
         <div class="table-scroll"><table class="data-table a7-pnr">
           <thead><tr><th>Training images shown</th><th class="num">Every image, correct of 359</th><th class="num">Only mistakes, correct of 359</th></tr></thead>
@@ -738,7 +738,7 @@ w stays within &minus;64..63</p></div>
         <div class="a7-card"><h4>7.2&nbsp;nJ for each step across a synapse</h4><span class="a7-status">Learning off</span><p>A nanojoule (nJ) is a billionth of a joule. Without the waiting power it is 6.2&nbsp;nJ.</p></div>
         <div class="a7-card"><h4>Quiet neurons are skipped</h4><span class="a7-status">Fewer memory reads</span><p>At each time step a tile goes straight to its active neurons instead of checking all 512.</p></div>
       </div>
-      <p class="pd-lede" style="margin-top:28px;"><b>The honest part.</b> Other brain-like chips report hundreds to thousands of times less energy per step, partly because their transistors are much smaller. While learning, this chip uses about 245&nbsp;mW in a separate test. My goal was a complete design that works in simulation.</p>
+      <p class="pd-lede" style="margin-top:28px;"><b>The honest part.</b> The chips in the table below that list an energy use hundreds to thousands of times less, partly because most of them have much smaller transistors. While learning, this chip uses about 245&nbsp;mW in a separate test. My goal was a complete design that works in simulation.</p>
     </div>
   </section>
 
@@ -756,7 +756,7 @@ w stays within &minus;64..63</p></div>
           <tr><th scope="row">TEXEL<span>Nat. Commun. 2025</span></th><td>X-FAB 180&nbsp;nm, mixed-signal</td><td class="num">2</td><td class="num">180</td><td class="num">10&nbsp;k</td><td class="num">67.5</td><td class="num">&ndash;</td><td class="num">25.9&nbsp;pJ/spike&nbsp;<sup>a</sup></td><td>STDP, SDSP</td></tr>
           <tr><th scope="row">ODIN<span>TBCAS 2019</span></th><td>28&nbsp;nm FDSOI</td><td class="num">1</td><td class="num">256</td><td class="num">64&nbsp;k</td><td class="num">0.086&nbsp;<sup>b</sup></td><td class="num">477&nbsp;&micro;W<br>75&nbsp;MHz, 0.55&nbsp;V</td><td class="num">8.4&nbsp;/&nbsp;12.7&nbsp;pJ/SOP&nbsp;<sup>e</sup><br>0.55&nbsp;V</td><td>yes</td></tr>
           <tr class="grp"><td colspan="9">Industrial chips (silicon)</td></tr>
-          <tr><th scope="row">TrueNorth<span>IBM 2014</span></th><td>28&nbsp;nm</td><td class="num">4,096</td><td class="num">1&nbsp;M</td><td class="num">256&nbsp;M</td><td class="num">430</td><td class="num">65&nbsp;mW</td><td class="num">26&nbsp;pJ/SOP&nbsp;<sup>c</sup><br>0.775&nbsp;V</td><td>&ndash;</td></tr>
+          <tr><th scope="row">TrueNorth<span>IBM 2014</span></th><td>28&nbsp;nm</td><td class="num">4,096</td><td class="num">1&nbsp;M</td><td class="num">256&nbsp;M</td><td class="num">430</td><td class="num">65&nbsp;mW</td><td class="num">26&nbsp;pJ/SOP&nbsp;<sup>c</sup><br>0.775&nbsp;V</td><td>no</td></tr>
           <tr><th scope="row">Loihi<span>Intel 2018</span></th><td>14&nbsp;nm</td><td class="num">128</td><td class="num">128&nbsp;k</td><td class="num">128&nbsp;M</td><td class="num">60</td><td class="num">&ndash;</td><td class="num">&gt;23.6&nbsp;pJ/SOP&nbsp;<sup>d</sup><br>0.75&nbsp;V</td><td>yes</td></tr>
           <tr><th scope="row">Loihi&nbsp;2<span>Intel 2021</span></th><td>Intel&nbsp;4</td><td class="num">128</td><td class="num">~1&nbsp;M</td><td class="num">120&nbsp;M</td><td class="num">31</td><td class="num">&ndash;</td><td class="num">&ndash;</td><td>yes</td></tr>
         </tbody>
@@ -764,7 +764,7 @@ w stays within &minus;64..63</p></div>
       <p class="fig-note">SOP: one spike crossing one synapse. nJ and pJ: billionths and trillionths of a joule, so 1&nbsp;nJ is 1,000&nbsp;pJ. k: thousand. M: million.</p>
       <details class="sg-more">
         <summary>Notes and sources</summary>
-        <p class="fig-note">&ndash; = not given. <sup>a</sup> Energy per spike. <sup>b</sup> Core area. <sup>c</sup> Global energy. <sup>d</sup> Incremental, pre-silicon lower bound. <sup>e</sup> Incremental / global at 37.5&nbsp;MSOP/s. <sup>f</sup> SpikeGrid incremental / global, learning off, post-layout simulation of the final layout, 180&nbsp;nm 3.3&nbsp;V (others are silicon in newer nodes). Energy per SOP is measured differently on each chip: compare orders of magnitude only. Loihi&nbsp;2 numbers are from secondary sources. Sources: Wang et al., &ldquo;1.7pJ/SOP neuromorphic processor with integrated partial sum routers for in-network computing,&rdquo; IEEE ISCAS 2023 (Fig.&nbsp;5 and Fig.&nbsp;12); TEXEL, H. Greatorex et al., <a href="https://doi.org/10.1038/s41467-025-61576-6">Nature Communications 16, 6424 (2025)</a>, Table&nbsp;2; ODIN, C. Frenkel et al., IEEE TBCAS 2019 (<a href="https://arxiv.org/abs/1804.07858">arXiv:1804.07858</a>); TrueNorth, P. Merolla et al., Science 2014, and F. Akopyan et al., <a href="https://csl.yale.edu/~rajit/abstracts/tntcad.html">IEEE TCAD 2015</a> (4.3&nbsp;cm&sup2;, 4,096 cores, 65&nbsp;mW); Loihi, M. Davies et al., IEEE Micro 2018; the TrueNorth and Loihi energies are from Table&nbsp;I of the ODIN paper; Loihi&nbsp;2, Intel announcement 2021 as reported by <a href="https://en.wikichip.org/wiki/intel/loihi_2">WikiChip</a> and <a href="https://www.anandtech.com/show/16960">AnandTech</a> (secondary sources). Scale context: D. Kudithipudi et al., &ldquo;Neuromorphic computing at scale,&rdquo; <a href="https://doi.org/10.1038/s41586-024-08253-8">Nature 637, 801 (2025)</a>.</p>
+        <p class="fig-note">&ndash; = not given. <sup>a</sup> Energy per spike. <sup>b</sup> Core area. <sup>c</sup> Global energy. <sup>d</sup> Incremental, pre-silicon lower bound. <sup>e</sup> Incremental / global at 37.5&nbsp;MSOP/s. <sup>f</sup> SpikeGrid incremental / global, learning off, post-layout simulation of the final layout, 180&nbsp;nm 3.3&nbsp;V (others are silicon in newer nodes). Energy per SOP is measured differently on each chip: compare orders of magnitude only. Loihi&nbsp;2 numbers are from secondary sources. Sources: Wang et al., &ldquo;1.7pJ/SOP neuromorphic processor with integrated partial sum routers for in-network computing,&rdquo; IEEE ISCAS 2023 (Fig.&nbsp;5 and Fig.&nbsp;12); TEXEL, H. Greatorex et al., <a href="https://doi.org/10.1038/s41467-025-61576-6">Nature Communications 16, 6424 (2025)</a>, Table&nbsp;2; ODIN, C. Frenkel et al., IEEE TBCAS 2019 (<a href="https://arxiv.org/abs/1804.07858">arXiv:1804.07858</a>); TrueNorth, P. Merolla et al., Science 2014, and F. Akopyan et al., <a href="https://csl.yale.edu/~rajit/abstracts/tntcad.html">IEEE TCAD 2015</a> (4.3&nbsp;cm&sup2;, 4,096 cores, 65&nbsp;mW); Loihi, M. Davies et al., IEEE Micro 2018; the TrueNorth and Loihi energies and the TrueNorth learning entry are from Table&nbsp;I of the ODIN paper; Loihi&nbsp;2, Intel announcement 2021 as reported by <a href="https://en.wikichip.org/wiki/intel/loihi_2">WikiChip</a> and <a href="https://www.anandtech.com/show/16960">AnandTech</a> (secondary sources). Scale context: D. Kudithipudi et al., &ldquo;Neuromorphic computing at scale,&rdquo; <a href="https://doi.org/10.1038/s41586-024-08253-8">Nature 637, 801 (2025)</a>.</p>
       </details>
     </div>
   </section>
@@ -791,17 +791,17 @@ w stays within &minus;64..63</p></div>
         <div class="table-scroll"><table class="data-table a7-pnr">
           <thead><tr><th colspan="2">What was checked</th></tr></thead>
           <tbody>
-            <tr><th>Does it compute correctly?</th><td class="ok">Yes. 45,116 image tests on nine small networks, and every spike count matched the software model</td></tr>
-            <tr><th>Still correct after layout?</th><td class="ok">Yes. 11 of 11 tests passed with the real delays of the wires and circuits, including 40 digit images. Another 600 MNIST images also matched</td></tr>
+            <tr><th>Does it compute correctly?</th><td class="ok">Yes. 35,116 image tests on eight small networks, and every spike count matched the software model</td></tr>
+            <tr><th>Still correct after layout?</th><td class="ok">Yes. Every test passed with the delays of the wires and circuits added, including 40 digit images. Another 600 MNIST images also matched</td></tr>
             <tr><th>Is the layout the same logic as the code?</th><td class="ok">Yes. A tool compared 274,278 points in the last step and found no difference</td></tr>
-            <tr><th>Is everything connected?</th><td class="ok">Yes. 832,002 signal connections, no breaks</td></tr>
+            <tr><th>Is everything connected?</th><td>The signal wires, yes: no breaks. The power-grid check stopped at its error limit because of the pad cells. With those ignored, it found no breaks</td></tr>
             <tr><th>Is it fast enough?</th><td>Yes at 33.3&nbsp;MHz, but only just: 0.024&nbsp;ns (billionths of a second) to spare</td></tr>
             <tr><th>Does it follow the factory&rsquo;s rules?</th><td>Mostly. The layout tool found no errors. A second tool flagged 13,543 spots. I accepted them all; most disappeared when rechecked another way</td></tr>
-            <tr><th>Does the drawing match the circuit?</th><td>Yes, after four documented edits to the compared files. Ready-made cells were not looked inside</td></tr>
+            <tr><th>Does the drawing match the circuit?</th><td>Yes, after four documented edits to the compared files. The memory and pad cells were not looked inside. This was checked before the metal fill and the name border were added</td></tr>
           </tbody>
         </table></div>
       </div>
-      <p class="llm-note"><strong>What is not finished.</strong> Real chips vary. When I allow 5&nbsp;% for that, one signal arrives 0.64&nbsp;ns too late and another 0.18&nbsp;ns too early; fixing the second needs a layout change. The wire delays are estimates, and about 200 factory rules were only checked in a simpler way. I did not check how evenly power reaches every part, or the protection against static electricity.</p>
+      <p class="llm-note"><strong>What is not finished.</strong> Real chips vary. When I allow 5&nbsp;% for that, the latest signal arrives 0.64&nbsp;ns too late and the earliest 0.18&nbsp;ns too early; fixing the early ones needs a layout change. The wire delays are estimates, and about 200 factory rules were only checked in a simpler way. I did not check how evenly power reaches every part, or the protection against static electricity.</p>
       <p class="pd-lede" style="margin-top:24px;"><b>A flaw I found.</b> If time steps come too fast during learning, the chip can weaken a connection it should strengthen. The workaround is to wait until the chip reports that it is idle. All learning results here were made that way.</p>
       <p class="llm-note">This is a personal project. It has not been submitted or manufactured.</p>
     </div>
