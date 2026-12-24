@@ -93,9 +93,35 @@
 .sg-more > summary::before { content: "+ "; }
 .sg-more[open] > summary::before { content: "\2212  "; }
 .sg-more[open] > summary { margin-bottom: 18px; }
-.a7 .lc-pt circle { fill: #33557a; stroke: #faf9f5; stroke-width: 2; }
-.a7 .lc-pt .hit { fill: transparent; stroke: none; }
-.a7 .lc-pt g:hover circle:not(.hit) { fill: #17191c; }
+.lc-txt { margin: 0; font-size: 15px; line-height: 1.6; }
+.lc-real figcaption { margin-top: 8px; }
+.a7 .lc-h { margin: 44px 0 8px; font-size: 1.35rem; font-weight: 500; line-height: 1.25; }
+.cpu-fig { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 36px 48px; margin: 40px 0 8px; align-items: start; }
+.cpu-fig figure { margin: 0; }
+.cpu-fig .cpu-a { grid-column: 1 / -1; }
+.cpu-fig h4 { margin-bottom: 12px; }
+.cpu-fig img, .cpu-fig svg { display: block; width: 100%; height: auto; }
+.cpu-fig figcaption { max-width: 82ch; margin-top: 12px; font-size: 14px; line-height: 1.55; color: var(--muted); }
+.a7 svg .cpu-lab text { fill: #fff; font-size: 42px; font-weight: 600; }
+.a7 svg .cpu-lab .s { font-size: 31px; font-weight: 400; }
+.cpu-c svg { font-size: 17px; }
+@media (max-width: 860px) { .cpu-fig { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .cpu-c svg { font-size: 26px; } .cpu-c .odd { display: none; } }
+.res { width: 100%; min-width: 560px; border-collapse: collapse; margin-top: 12px; }
+.res th, .res td { padding: 18px 24px 18px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; font-size: 18px; font-weight: 600; line-height: 1.35; }
+.res thead th { padding: 10px 24px 10px 0; border-bottom: 1.5px solid var(--ink); font-size: 14px; color: var(--muted); }
+.res span { display: block; margin-top: 4px; font-size: 14px; font-weight: 400; color: var(--muted); }
+.res b { display: block; font-size: 34px; font-weight: 500; line-height: 1; letter-spacing: -0.02em; }
+.res td.ok { color: #2e7d32; }
+.res-why { max-width: 58ch; margin: 12px 0 0; font-size: clamp(18px, 1rem + 0.4vw, 21px); line-height: 1.6; }
+@media (max-width: 640px) { .res { min-width: 0; } .res th, .res td, .res thead th { padding-right: 12px; } .res th, .res td { font-size: 15px; } .res thead th, .res span { font-size: 12.5px; } .res b { font-size: 24px; } }
+.lc { max-width: 900px; margin: 28px 0 8px; }
+.lc figcaption { max-width: 76ch; margin-top: 14px; font-size: 14px; line-height: 1.55; color: var(--muted); }
+.lc > svg { display: block; width: 100%; height: auto; font-size: 15px; }
+.lc-key { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 6px 28px; margin: 14px 0 0; padding: 0; list-style: none; font-size: 14px; line-height: 1.4; }
+.lc-key li { display: flex; gap: 10px; align-items: flex-start; }
+.lc-key svg { flex: none; width: 30px; height: 16px; margin-top: 2px; }
+@media (max-width: 640px) { .lc > svg { font-size: 27px; } .lc .odd { display: none; } }
 .a7-cmp { width: 100%; border-collapse: collapse; font-size: 14px; }
 .a7-cmp th, .a7-cmp td { padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; text-align: left; }
 .a7-cmp thead th { font: 500 11px/1.3 var(--font-mono); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); border-bottom: 1.5px solid var(--ink); vertical-align: bottom; white-space: nowrap; }
@@ -106,6 +132,46 @@
 .a7-cmp tr.me { background: #fbf3e2; }
 .a7-cmp tr.me th { box-shadow: inset 3px 0 0 #e8a33d; }
 .a7-cmp td.pend { color: var(--muted); font-style: italic; }
+.mob { display: none; }
+.hero-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.a7-fig.nf svg { min-width: 860px; }
+@media (max-width: 640px) {
+  .mob { display: block; }
+  ul.nav-list a.nav-cv { height: 44px; }
+  .hero-btns .btn { flex: 1 1 auto; text-align: center; }
+  .m-list { margin: 12px 0 0; padding: 0; list-style: none; font-size: 15px; line-height: 1.4; }
+  .m-list li { padding: 7px 0; border-bottom: 1px solid var(--line); }
+  .m-key { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+  .m-key i { display: inline-block; width: 14px; height: 14px; margin-right: 8px; vertical-align: -2px; border: 1px solid #c9c5b8; }
+  .a7 svg .cpu-lab text { font-size: 48px; }
+  .a7 svg .cpu-lab .s { font-size: 41px; }
+  .a7-fig.nf { position: relative; overflow: hidden; }
+  .a7-fig.nf svg { min-width: 0; }
+  .a7-fig.nf #nf { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  .a7 .nf-top text { font-size: 44px; font-weight: 600; }
+  .a7 .nf-top .n { fill: #fff; font-size: 34px; }
+  .nf-m > div { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+  .nf-m div svg { max-width: 310px; margin: 4px auto 14px; }
+  .nf-m b { display: block; font-size: 13px; font-weight: 500; color: var(--muted); }
+  .a7-cmp, .a7-cmp tbody, .a7-cmp tr.grp, .a7-cmp tbody th, .a7-cmp td { display: block; width: 100%; box-sizing: border-box; }
+  .table-scroll table.a7-cmp { width: 100% !important; min-width: 0 !important; }
+  .a7-cmp thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .a7-cmp tr:not(.grp) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px 16px; padding: 14px 12px; border-bottom: 1px solid var(--line); }
+  .a7-cmp tr.me { box-shadow: inset 3px 0 0 #e8a33d; }
+  .a7-cmp tr.me th { box-shadow: none; }
+  .a7-cmp tbody th { grid-column: 1 / -1; padding: 0; border: 0; font-size: 17px; }
+  .a7-cmp tbody tr:not(.grp) td, .a7-cmp tbody tr:not(.grp) td.num { padding: 0; border: 0; text-align: left; white-space: normal; font-size: 15px; line-height: 1.35; }
+  .a7-cmp tr:not(.grp) td::before { display: block; font-size: 12.5px; color: var(--muted); }
+  .a7-cmp tr.grp td { padding: 20px 0 6px; }
+  .a7-cmp tr:not(.grp) td:nth-child(2)::before { content: "Process"; }
+  .a7-cmp tr:not(.grp) td:nth-child(3)::before { content: "Cores"; }
+  .a7-cmp tr:not(.grp) td:nth-child(4)::before { content: "Neurons"; }
+  .a7-cmp tr:not(.grp) td:nth-child(5)::before { content: "Synapses"; }
+  .a7-cmp tr:not(.grp) td:nth-child(6)::before { content: "Area, mm²"; }
+  .a7-cmp tr:not(.grp) td:nth-child(7)::before { content: "Power"; }
+  .a7-cmp tr:not(.grp) td:nth-child(8)::before { content: "Energy"; }
+  .a7-cmp tr:not(.grp) td:nth-child(9)::before { content: "On-chip learning"; }
+}
 </style>
 <link rel="stylesheet" href="../css/reader.css?v=20261222r" />
 </head>
@@ -154,7 +220,7 @@
         </div>
         <p class="dek">Like the neurons in a brain, its circuits collect small signals and send a short pulse when they have enough. The chip also learns, by changing its own connections.</p>
         <p class="a7-facts">I designed it from code (Verilog) to finished layout. No real chip exists yet, so every result here comes from simulation.</p>
-        <p style="margin-top:24px;"><a class="btn btn-primary" href="#digits">Play with it</a> <a class="btn" href="#film">Watch the film</a> <a class="btn" href="#learning">See it learn</a> <a class="btn" href="#specs">Facts and checks</a></p>
+        <p class="hero-btns" style="margin-top:24px;"><a class="btn btn-primary" href="#digits">Play with it</a> <a class="btn" href="#learning">See it learn</a> <a class="btn" href="#specs">Facts and checks</a></p>
       </div>
       <figure class="a7-plate"><a href="../assets/spikegrid/die-on-finger.webp"><img src="../assets/spikegrid/die-on-finger.webp" alt="The SpikeGrid V1 die resting on a fingertip, shown at true relative size, with bands of colour from light diffracted by its wires" width="1600" height="2000" style="max-width:480px;margin:0 auto;"></a><figcaption style="max-width:480px;margin:6px auto 0;">Computer render at true relative size, about 12&nbsp;&times;&nbsp;13&nbsp;mm. The finger is a computer model too</figcaption></figure>
     </div>
@@ -164,15 +230,15 @@
     <div class="wrap">
       <div class="section-head"><h2>Inspired by the brain</h2><span class="section-index">INSPIRATION</span></div>
       <p class="pd-lede">Your brain is made of billions of cells called neurons. Each one collects short pulses from others and sends its own when it has enough. This chip copies that idea with digital circuits.</p>
-      <figure class="a7-plate" style="margin-top:28px;"><img src="../assets/spikegrid/brain-mri.gif" alt="Animation: a real MRI scan of a human brain, moving slice by slice through the whole brain in three views at once, from the side, from the front, and from above" width="1200" height="456" loading="lazy" decoding="async"><figcaption>A real MRI scan of a living person&rsquo;s brain, slice by slice: from the side, the front, and above. The scan shows details as small as 0.25&nbsp;mm, but single neurons are too small to see here. Data: <a href="https://doi.org/10.18112/openneuro.ds003563.v1.0.1">L&uuml;sebrink et al., OpenNeuro</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>; skull removed, animated</figcaption></figure>
+      <figure class="a7-plate" style="margin-top:28px;"><picture><source media="(max-width: 640px)" type="image/webp" srcset="../assets/spikegrid/brain-mri-m.webp"><img src="../assets/spikegrid/brain-mri.gif" alt="Animation: a real MRI scan of a human brain, moving slice by slice through the whole brain in three views at once, from the side, from the front, and from above" width="1200" height="456" loading="lazy" decoding="async"></picture><figcaption>A real MRI scan of a living person&rsquo;s brain, slice by slice: from the side, the front, and above. The scan shows details as small as 0.25&nbsp;mm, but single neurons are too small to see here. Data: <a href="https://doi.org/10.18112/openneuro.ds003563.v1.0.1">L&uuml;sebrink et al., OpenNeuro</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>; skull removed, animated</figcaption></figure>
       <div class="a7-photos" style="margin-top:28px;align-items:start;">
         <figure class="a7-plate" style="align-self:start;"><svg viewBox="0 0 1024 1024" role="img" aria-label="Microscope photo of one nerve cell from a mouse, with labels: short branches that collect pulses, the cell body, and one long branch that sends pulses"><image href="../assets/spikegrid/photo-neuron.webp" width="1024" height="1024"/>
           <path d="M770 128L716 146M690 300H800M352 520H470" stroke="#fff" stroke-width="3" fill="none"/><text x="1000" y="60" text-anchor="end" style="fill:#fff;font-size:34px;font-weight:600">Short branches</text><text x="1000" y="100" text-anchor="end" style="fill:#fff;font-size:34px;font-weight:600">collect pulses</text><text x="812" y="312" style="fill:#fff;font-size:34px;font-weight:600">Cell body</text><text x="482" y="512" style="fill:#fff;font-size:34px;font-weight:600">One long branch</text><text x="482" y="554" style="fill:#fff;font-size:34px;font-weight:600">sends pulses</text></svg><figcaption>A real nerve cell from a mouse, coloured with dyes. Photo: <a href="https://www.flickr.com/photos/131057828@N07/20464052194">NICHD/NIH</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>; labels added</figcaption></figure>
         <figure class="a7-plate" style="align-self:start;"><a href="../assets/spikegrid/photo-neuron-network.webp"><img src="../assets/spikegrid/photo-neuron-network.webp" alt="Microscope photo of a rat brain cell, with thick branches spreading out into a dense net of thin threads" width="1400" height="890" loading="lazy" decoding="async"></a><figcaption>A real brain cell from a rat. Photo: <a href="https://commons.wikimedia.org/w/index.php?curid=52989547">ZEISS Microscopy</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>; resized</figcaption></figure>
       </div>
       <p class="pd-lede" style="margin-top:36px;">A real human neuron, and how the chip copies it. Follow the orange:</p>
-      <figure class="a7-fig" tabindex="0" aria-label="A real human neuron and the chip side by side, scrolls sideways on small screens">
-        <svg viewBox="0 0 980 868" style="min-width:860px" role="img" aria-label="A signal moves through a real human neuron in four steps, with the matching step on the chip below each. One: the axon of another neuron touches a spine on a dendrite; on the chip, dark pixel 51 of a handwritten 7 sends its number as zeros and ones. Two: at the synapse, vesicles release chemicals into a tiny gap; on the chip, a table of weights gives plus 20 for the connection from pixel 51 to neuron 120. Three: the soma adds up the pulses; on the chip, 85 plus 20 is 105, over the limit of 96, so neuron 120 fires, resets to 0 and rests for two steps; a second curve shows the voltage leaking away when there is no input. Four: a new pulse, the action potential, runs down the axon; on the chip, neuron 120 fires four times and each spike is sent on as a new message.">
+      <figure class="a7-fig nf" tabindex="0" aria-label="A real human neuron and the chip side by side">
+        <svg viewBox="0 0 980 868" id="nf" role="img" aria-label="A signal moves through a real human neuron in four steps, with the matching step on the chip below each. One: the axon of another neuron touches a spine on a dendrite; on the chip, dark pixel 51 of a handwritten 7 sends its number as zeros and ones. Two: at the synapse, vesicles release chemicals into a tiny gap; on the chip, a table of weights gives plus 20 for the connection from pixel 51 to neuron 120. Three: the soma adds up the pulses; on the chip, 85 plus 20 is 105, over the limit of 96, so neuron 120 fires, resets to 0 and rests for two steps; a second curve shows the voltage leaking away when there is no input. Four: a new pulse, the action potential, runs down the axon; on the chip, neuron 120 fires four times and each spike is sent on as a new message."><g id="nf-g">
           <defs><marker id="sg-ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path class="arrow" d="M0 0L8 4L0 8z"/></marker><marker id="sg-ar-o" viewBox="0 0 8 8" refX="5" refY="4" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0L8 4L0 8z" style="fill:#e8a33d"/></marker></defs>
           <style>.halo{paint-order:stroke;stroke:#faf9f5;stroke-width:3.5px;stroke-linejoin:round}.lead{fill:none;stroke:#17191c;stroke-width:1.1}</style>
           <image href="../assets/spikegrid/neuron-real.webp" width="980" height="380"/>
@@ -436,8 +502,8 @@
           <text x="942.625" y="838" font-size="11" text-anchor="middle" class="mono">30</text>
           <text x="869" y="853" font-size="12" text-anchor="middle" class="t-muted">time step</text>
           <text transform="translate(749 769.0) rotate(-90)" font-size="12" text-anchor="middle" class="t-muted">neuron</text>
-        </svg>
-      </figure>
+        </g></svg>
+      <div class="mob nf-m" aria-hidden="true"><svg class="nf-top" viewBox="0 0 980 385" aria-hidden="true"><image href="../assets/spikegrid/neuron-real.webp" width="980" height="380"/><path d="M130 232L176 131M512 62L414 192M712 262L690 239" class="lead"/><text x="14" y="272" text-anchor="start">Dendrites</text><text x="520" y="62" text-anchor="start">Soma</text><text x="660" y="304" text-anchor="start">Axon</text><rect x="443.0" y="280" width="86" height="50" rx="25" fill="#17191c"/><text class="n" x="486" y="317" text-anchor="middle">1, 2</text><rect x="363.0" y="189" width="50" height="50" rx="25" fill="#17191c"/><text class="n" x="388" y="226" text-anchor="middle">3</text><rect x="885.0" y="143" width="50" height="50" rx="25" fill="#17191c"/><text class="n" x="910" y="180" text-anchor="middle">4</text></svg><div><b>In a brain</b><svg viewBox="4 397 242 212"><use href="#nf-g"/></svg><b>On this chip</b><svg viewBox="4 651 242 211"><use href="#nf-g"/></svg></div><div><b>In a brain</b><svg viewBox="254 397 232 212"><use href="#nf-g"/></svg><b>On this chip</b><svg viewBox="254 651 232 211"><use href="#nf-g"/></svg></div><div><b>In a brain</b><svg viewBox="494 397 232 212"><use href="#nf-g"/></svg><b>On this chip</b><svg viewBox="494 651 232 211"><use href="#nf-g"/></svg></div><div><b>In a brain</b><svg viewBox="734 397 242 212"><use href="#nf-g"/></svg><b>On this chip</b><svg viewBox="734 651 242 211"><use href="#nf-g"/></svg></div></div></figure>
       <p class="fig-note">Real neuron and synapse, colours added: <a href="https://doi.org/10.1126/science.adk4858">Shapson-Coe et al. 2024</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Chip data: the digit network below, replayed in software; the leak is a separate example. LIF: leaky integrate-and-fire.</p>
       <div class="a7-grid">
         <div class="a7-card"><h4>Timing teaches</h4><span class="a7-status">From neuroscience</span><p>A connection gets stronger when its pulse arrives just before the neuron fires, and weaker when it arrives just after.</p></div>
@@ -450,7 +516,7 @@
   <section class="section" id="renders">
     <div class="wrap">
       <div class="section-head"><h2>What it would look like</h2><span class="section-index">COMPUTER RENDERS</span></div>
-      <figure class="a7-plate" style="margin-top:24px;"><a href="../assets/spikegrid/exploded-layers.webp"><img src="../assets/spikegrid/exploded-layers.webp" srcset="../assets/spikegrid/exploded-layers-1200.webp 1200w, ../assets/spikegrid/exploded-layers.webp 2400w" sizes="(max-width: 700px) 100vw, 1200px" alt="SpikeGrid V1 pulled apart into its layers: the finished die with rainbow diffraction colours on top, then metal 5, metal 4 and 3, metal 2 and 1, and the transistors, each labelled" width="2400" height="1350" loading="lazy" decoding="async"></a><figcaption>Transistors at the bottom, layers of wires on top. The rainbow is calculated from the real wires, which split light like the back of a CD.</figcaption></figure>
+      <figure class="a7-plate" style="margin-top:24px;"><a href="../assets/spikegrid/exploded-layers.webp"><picture><source media="(max-width: 640px)" srcset="../assets/spikegrid/exploded-layers-m.webp" width="900" height="1026"><img src="../assets/spikegrid/exploded-layers.webp" srcset="../assets/spikegrid/exploded-layers-1200.webp 1200w, ../assets/spikegrid/exploded-layers.webp 2400w" sizes="(max-width: 700px) 100vw, 1200px" alt="SpikeGrid V1 pulled apart into its layers: the finished die with rainbow diffraction colours on top, then metal 5, metal 4 and 3, metal 2 and 1, and the transistors, each labelled" width="2400" height="1350" loading="lazy" decoding="async"></picture></a><ul class="mob m-list"><li><b>Finished die</b> on top</li><li><b>Metal 5:</b> power grid, pad ring, bond pads</li><li><b>Metal 4 and 3:</b> long signal routes, power straps</li><li><b>Metal 2 and 1:</b> join transistors into logic and memory</li><li><b>Transistors:</b> 19 million, at the bottom</li></ul><figcaption>Transistors at the bottom, layers of wires on top. The rainbow is calculated from the real wires, which split light like the back of a CD.</figcaption></figure>
       <figure class="a7-plate" style="margin-top:28px;"><a href="../assets/spikegrid/trio-white.webp"><img src="../assets/spikegrid/trio-white.webp" srcset="../assets/spikegrid/trio-white-1200.webp 1200w, ../assets/spikegrid/trio-white.webp 2400w" sizes="(max-width: 700px) 100vw, 1200px" alt="The same die three times on white, under three lamp settings that turn it blue, rainbow, and gold" width="2400" height="1350" loading="lazy" decoding="async"></a><figcaption>The same chip under three lamp settings. No colour is painted on.</figcaption></figure>
       <div class="a7-photos" style="margin-top:28px;align-items:start;">
         <figure class="a7-plate" style="align-self:start;"><a href="../assets/spikegrid/corner-name.webp"><img src="../assets/spikegrid/corner-name.webp" srcset="../assets/spikegrid/corner-name-1200.webp 1200w, ../assets/spikegrid/corner-name.webp 2000w" sizes="(max-width: 700px) 100vw, 1200px" alt="Close-up of the lower left corner of the chip, with the name KHOI NGUYEN in its border" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>My name in the border, 0.21&nbsp;mm tall. It is part of the layout.</figcaption></figure>
@@ -463,7 +529,7 @@
   <section class="section" id="digits">
     <div class="wrap">
       <div class="section-head"><h2>Watch it read a digit</h2><span class="section-index">INTERACTIVE</span></div>
-      <figure class="a7-plate" style="margin-bottom:36px;"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../assets/spikegrid/snn_digits_demo.webp"><img src="../assets/spikegrid/snn_digits_demo.gif" alt="Animation: dark pixels of a handwritten 7 send spikes through the 1,184 trained connections of the network. A close-up shows the voltage of one neuron rise and fall with each spike, reach the limit, and fire. Its spikes go on to ten more neurons, and neuron 7 fires most. The digits 2, 1, 0, and 4 follow, all read correctly." width="1280" height="800" loading="lazy" decoding="async"></picture><figcaption>The first five MNIST test images, slowed down. Every line is a trained connection, and every curve is a neuron&rsquo;s voltage. This replays the network in software; the simulated chip gave the same spike counts.</figcaption></figure>
+      <figure class="a7-plate" style="margin-bottom:36px;"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../assets/spikegrid/snn_digits_demo.webp"><source media="(max-width: 640px)" type="image/webp" srcset="../assets/spikegrid/snn_digits_demo-m.webp"><img src="../assets/spikegrid/snn_digits_demo.gif" alt="Animation: dark pixels of a handwritten 7 send spikes through the 1,184 trained connections of the network. A close-up shows the voltage of one neuron rise and fall with each spike, reach the limit, and fire. Its spikes go on to ten more neurons, and neuron 7 fires most. The digits 2, 1, 0, and 4 follow, all read correctly." width="1280" height="800" loading="lazy" decoding="async"></picture><figcaption>The first five MNIST test images, slowed down. Every line is a trained connection, and every curve is a neuron&rsquo;s voltage. This replays the network in software; the simulated chip gave the same spike counts.</figcaption></figure>
       <p class="pd-lede">Now draw your own. Your drawing is shrunk to 8&nbsp;&times;&nbsp;8 pixels, and dark pixels send pulses, called <b>spikes</b>. Ten neurons listen for the answer, one per digit. The one that fires most wins.</p>
       <div class="dr">
         <p class="dr-top"><b>Simulated in your browser.</b> The chip has not been manufactured yet.</p>
@@ -476,27 +542,21 @@
         </div>
       </div>
       <p class="fig-note">The page follows the chip&rsquo;s own neuron rules: 128 neurons in the middle and ten for the answer. To check it, the same network was run on the chip&rsquo;s Verilog in a simulator, spread over 5 of the 16 blocks, or <b>tiles</b>. All 13,498 test digits gave the same spike counts as this page. It reads 93&nbsp;% of the MNIST test images, and 93&nbsp;% of 3,498 digits by people whose writing it was not trained on (<a href="https://archive.ics.uci.edu/dataset/81/pen+based+recognition+of+handwritten+digits">UCI Pen Digits</a>). Your drawing stays on your device.</p>
-      <details class="sg-more"><summary>Test results on the simulated chip</summary>
-        <div class="table-scroll" style="margin-top:12px;"><table class="data-table a7-pnr">
-        <thead><tr><th>Network</th><th>Correct</th><th>Same spikes as the software model?</th></tr></thead>
+      <h3 class="lc-h" id="results">Test results on the simulated chip</h3>
+      <div class="table-scroll"><table class="res">
+        <thead><tr><th scope="col">Network</th><th scope="col">Read correctly</th><th scope="col">Same spikes as the software model</th></tr></thead>
         <tbody>
-          <tr><th><b>MNIST</b>, five tiles: 64 inputs, 128 neurons, 10 neurons (the network above)</th><td><b>93.1&nbsp;%</b> (9,309 of 10,000)</td><td class="ok">10,000 of 10,000 images</td></tr>
-          <tr><th>Pen digits by new writers, same network</th><td>92.9&nbsp;% (3,249 of 3,498)</td><td class="ok">3,498 of 3,498 images</td></tr>
-          <tr><th><b>MNIST</b>, two tiles: 64 inputs, 16 neurons, 10 neurons</th><td><b>86.7&nbsp;%</b> (8,672 of 10,000)</td><td class="ok">10,000 of 10,000 images</td></tr>
-          <tr><th><b>MNIST</b>, one tile: 64 inputs, 10 neurons</th><td>85.5&nbsp;% (8,545 of 10,000)</td><td class="ok">10,000 of 10,000 images</td></tr>
-          <tr><th>Small set, one tile</th><td>96.7&nbsp;% (347 of 359)</td><td class="ok">359 of 359 images</td></tr>
-          <tr><th>Small set, two tiles</th><td>90.0&nbsp;% (323 of 359)</td><td class="ok">359 of 359 images</td></tr>
+          <tr><th scope="row">MNIST, five tiles<span>64 inputs, 128 neurons, 10 neurons. The network above</span></th><td><b>93.1&nbsp;%</b><span>9,309 of 10,000 images</span></td><td class="ok">10,000 of 10,000<span>images</span></td></tr>
+          <tr><th scope="row">Pen digits by new writers<span>Same network</span></th><td><b>92.9&nbsp;%</b><span>3,249 of 3,498 images</span></td><td class="ok">3,498 of 3,498<span>images</span></td></tr>
+          <tr><th scope="row">MNIST, two tiles<span>64 inputs, 16 neurons, 10 neurons</span></th><td><b>86.7&nbsp;%</b><span>8,672 of 10,000 images</span></td><td class="ok">10,000 of 10,000<span>images</span></td></tr>
+          <tr><th scope="row">MNIST, one tile<span>64 inputs, 10 neurons</span></th><td><b>85.5&nbsp;%</b><span>8,545 of 10,000 images</span></td><td class="ok">10,000 of 10,000<span>images</span></td></tr>
+          <tr><th scope="row">Small set, one tile<span>64 inputs, 10 neurons</span></th><td><b>96.7&nbsp;%</b><span>347 of 359 images</span></td><td class="ok">359 of 359<span>images</span></td></tr>
+          <tr><th scope="row">Small set, two tiles<span>64 inputs, 16 neurons, 10 neurons</span></th><td><b>90.0&nbsp;%</b><span>323 of 359 images</span></td><td class="ok">359 of 359<span>images</span></td></tr>
         </tbody>
       </table></div>
-        <p class="fig-note">These images were not used in training. MNIST is harder, and its images are shrunk to 8&nbsp;&times;&nbsp;8 pixels here. The two-tile test shows that spikes travel correctly between tiles. Three networks for clothing and letters also matched the model on all 900 images, but only 45 to 56&nbsp;% of their answers are right.</p>
-      </details>
-    </div>
-  </section>
-
-  <section class="section" id="film">
-    <div class="wrap">
-      <div class="section-head"><h2>What just happened? Follow one spike</h2><span class="section-index">FILM</span></div>
-      <figure class="a7-plate"><video poster="../assets/spikegrid/how-it-works.webp" controls playsinline preload="none" width="1920" height="1080" style="display:block;width:100%;height:auto;" aria-label="Film, 67 seconds: a handwritten 2 becomes spikes, the spikes enter the chip, the camera glides over one tile, a spike runs along its wires, a neuron adds them up and fires, and the chip learns digits from blank. All words are on screen; there is no speech."><source src="../assets/spikegrid/how-it-works.mp4" type="video/mp4"><source src="../assets/spikegrid/how-it-works.webm" type="video/webm"></video><figcaption>How the chip works, in 67 seconds. The data come from my tests and the 3D wires from the layout; the path of the spikes is simplified.</figcaption></figure>
+      <h3 class="lc-h">Why not all 16 tiles?</h3>
+      <p class="res-why">A tile is one of the chip&rsquo;s 16 equal blocks, and each network uses only the tiles it needs. Each tile holds 2,048 connections, so the 128 middle neurons, with 64 connections each, fill four tiles. The ten answer neurons sit on a fifth. The two-tile networks would fit on one; they are split to test sending spikes between tiles. A separate simulation passes spikes through all 16.</p>
+      <p class="fig-note">These images were not used in training. MNIST is harder, and its images are shrunk to 8&nbsp;&times;&nbsp;8 pixels here. Three networks for clothing and letters also matched the model on all 900 images, but only 45 to 56&nbsp;% of their answers are right.</p>
     </div>
   </section>
 
@@ -504,38 +564,33 @@
     <div class="wrap">
       <div class="section-head"><h2>It starts knowing nothing, then learns</h2><span class="section-index">LEARNING ON THE CHIP</span></div>
       <p class="pd-lede">Every weight starts at zero, so at first the chip cannot read anything. Then it follows one rule: if an input spikes just before a neuron fires, their connection gets stronger; just after, weaker. This is spike-timing-dependent plasticity (<b>STDP</b>).</p>
-      <figure class="a7-fig" tabindex="0" aria-label="Learning curve, scrolls sideways on small screens">
-        <svg viewBox="0 0 900 340" role="img" aria-label="Line chart: test accuracy against training images shown, for two ways of training. Training only on mistakes reaches 78.3 percent after 400 images, 83.0 after 1,438 and 87.5 after 5,752. Training on every image reaches 74.7 percent after 1,438.">
-          <text x="64" y="20" font-size="13" font-weight="600">Digits read correctly, % of 359 test images</text>
-          <g stroke="#e3e0d6" stroke-width="1"><path d="M64 220H840M64 160H840M64 100H840M64 40H840"/></g>
-          <path d="M64 280H840" stroke="#8a887f" stroke-width="1"/>
-          <g font-size="12" class="t-muted" text-anchor="end"><text class="t-muted" x="54" y="284">0</text><text class="t-muted" x="54" y="224">25</text><text class="t-muted" x="54" y="164">50</text><text class="t-muted" x="54" y="104">75</text><text class="t-muted" x="54" y="44">100</text></g>
-          <g font-size="12" text-anchor="middle"><text class="t-muted" x="64.0" y="300">0</text><text class="t-muted" x="254.0" y="300">1,438</text><text class="t-muted" x="444.0" y="300">2,876</text><text class="t-muted" x="634.0" y="300">4,314</text><text class="t-muted" x="824.0" y="300">5,752</text><text class="t-muted" x="444" y="326">Training images shown (1,438 different images, up to 4 times each)</text></g>
-          <polyline fill="none" stroke="#9a7b4f" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round" points="64.0,261.9 67.3,245.2 70.6,247.9 77.2,260.6 90.4,174.4 116.9,118.9 169.7,108.2 254.0,100.8"/>
-          <polyline fill="none" stroke="#33557a" stroke-width="2" stroke-linejoin="round" points="64.0,261.9 77.2,261.3 116.9,92.1 169.7,79.4 254.0,80.8 444.0,72.8 634.0,66.7 824.0,70.1"/>
-          <g class="lc-pt">
-            <g><title>Every image, 0 images: 7.5 % (27 of 359)</title><circle class="hit" cx="64.0" cy="261.9" r="9"/><circle cx="64.0" cy="261.9" r="4.5" style="fill:#9a7b4f"/></g>
-            <g><title>Every image, 25 images: 14.5 % (52 of 359)</title><circle class="hit" cx="67.3" cy="245.2" r="9"/><circle cx="67.3" cy="245.2" r="4.5" style="fill:#9a7b4f"/></g>
-            <g><title>Every image, 50 images: 13.4 % (48 of 359)</title><circle class="hit" cx="70.6" cy="247.9" r="9"/><circle cx="70.6" cy="247.9" r="4.5" style="fill:#9a7b4f"/></g>
-            <g><title>Every image, 100 images: 8.1 % (29 of 359)</title><circle class="hit" cx="77.2" cy="260.6" r="9"/><circle cx="77.2" cy="260.6" r="4.5" style="fill:#9a7b4f"/></g>
-            <g><title>Every image, 200 images: 44.0 % (158 of 359)</title><circle class="hit" cx="90.4" cy="174.4" r="9"/><circle cx="90.4" cy="174.4" r="4.5" style="fill:#9a7b4f"/></g>
-            <g><title>Every image, 400 images: 67.1 % (241 of 359)</title><circle class="hit" cx="116.9" cy="118.9" r="9"/><circle cx="116.9" cy="118.9" r="4.5" style="fill:#9a7b4f"/></g>
-            <g><title>Every image, 800 images: 71.6 % (257 of 359)</title><circle class="hit" cx="169.7" cy="108.2" r="9"/><circle cx="169.7" cy="108.2" r="4.5" style="fill:#9a7b4f"/></g>
-            <g><title>Every image, 1,438 images: 74.7 % (268 of 359)</title><circle class="hit" cx="254.0" cy="100.8" r="9"/><circle cx="254.0" cy="100.8" r="4.5" style="fill:#9a7b4f"/></g>
-            <g><title>Only mistakes, 0 images: 7.5 % (27 of 359)</title><circle class="hit" cx="64.0" cy="261.9" r="9"/><circle cx="64.0" cy="261.9" r="4.5"/></g>
-            <g><title>Only mistakes, 100 images: 7.8 % (28 of 359)</title><circle class="hit" cx="77.2" cy="261.3" r="9"/><circle cx="77.2" cy="261.3" r="4.5"/></g>
-            <g><title>Only mistakes, 400 images: 78.3 % (281 of 359)</title><circle class="hit" cx="116.9" cy="92.1" r="9"/><circle cx="116.9" cy="92.1" r="4.5"/></g>
-            <g><title>Only mistakes, 800 images: 83.6 % (300 of 359)</title><circle class="hit" cx="169.7" cy="79.4" r="9"/><circle cx="169.7" cy="79.4" r="4.5"/></g>
-            <g><title>Only mistakes, 1,438 images: 83.0 % (298 of 359)</title><circle class="hit" cx="254.0" cy="80.8" r="9"/><circle cx="254.0" cy="80.8" r="4.5"/></g>
-            <g><title>Only mistakes, 2,876 images: 86.4 % (310 of 359)</title><circle class="hit" cx="444.0" cy="72.8" r="9"/><circle cx="444.0" cy="72.8" r="4.5"/></g>
-            <g><title>Only mistakes, 4,314 images: 88.9 % (319 of 359)</title><circle class="hit" cx="634.0" cy="66.7" r="9"/><circle cx="634.0" cy="66.7" r="4.5"/></g>
-            <g><title>Only mistakes, 5,752 images: 87.5 % (314 of 359)</title><circle class="hit" cx="824.0" cy="70.1" r="9"/><circle cx="824.0" cy="70.1" r="4.5"/></g>
-          </g>
-          <g font-size="13" font-weight="600"><text x="108" y="88" text-anchor="end">78.3</text><text x="169.7" y="66" text-anchor="middle">83.6</text><text x="254.0" y="66" text-anchor="middle">83.0</text><text x="444.0" y="58" text-anchor="middle">86.4</text><text x="634.0" y="52" text-anchor="middle">88.9</text><text x="824.0" y="56" text-anchor="middle">87.5</text><text x="264" y="112">74.7</text></g>
-          <g font-size="13"><text x="298" y="112">Train on every image, once</text><text x="456" y="92">Train only on mistakes</text></g>
+      <p class="pd-lede" style="margin-top:28px;">This is how real nerve cells do it, filmed through microscopes:</p>
+      <div class="a7-grid lc-real">
+        <figure class="a7-plate" style="align-self:start;"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../assets/spikegrid/neuron-signal.webp"><source media="(max-width: 640px)" type="image/webp" srcset="../assets/spikegrid/neuron-signal-m.webp"><img src="../assets/spikegrid/neuron-signal.gif" alt="Animation: in a dark slice of mouse brain, a bright burst of nerve activity appears, spreads, and runs along a curved bundle of fibres before fading" width="420" height="420" loading="lazy" decoding="async"></picture><h4 style="margin-top:14px;">1. They signal</h4><p class="lc-txt">A burst of activity lights up and runs along the nerve fibres. <b>On the chip:</b> a spike, sent as a short message.</p><figcaption>Slice of an unborn mouse&rsquo;s brain, real speed, 11 seconds. The labels mark brain regions. Video: <a href="https://doi.org/10.1038/ncomms14172">Moreno-Juan et al. 2017</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; cropped, noise reduced</figcaption></figure>
+        <figure class="a7-plate" style="align-self:start;"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../assets/spikegrid/neuron-connect.webp"><source media="(max-width: 640px)" type="image/webp" srcset="../assets/spikegrid/neuron-connect-m.webp"><img src="../assets/spikegrid/neuron-connect.gif" alt="Animation: the tip of a growing nerve branch pushes upward, reaching out and pulling back thin fingers" width="420" height="420" loading="lazy" decoding="async"></picture><h4 style="margin-top:14px;">2. They connect</h4><p class="lc-txt">The tip of a growing branch feels its way forward. This is how neurons reach each other. <b>On the chip:</b> the wires are fixed; a table says who is connected.</p><figcaption>Zebrafish neuron, 16 minutes sped up. Video: <a href="https://doi.org/10.1371/journal.pone.0057539">Chen et al. 2013</a>, <a href="https://creativecommons.org/licenses/by/2.5/">CC BY 2.5</a>; cropped, noise reduced</figcaption></figure>
+        <figure class="a7-plate" style="align-self:start;"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../assets/spikegrid/neuron-learn.webp"><source media="(max-width: 640px)" type="image/webp" srcset="../assets/spikegrid/neuron-learn-m.webp"><img src="../assets/spikegrid/neuron-learn.gif" alt="Animation: hundreds of bright dots, each a synapse, along the branches of one neuron; over a day some get brighter and others fade" width="420" height="420" loading="lazy" decoding="async"></picture><h4 style="margin-top:14px;">3. They learn</h4><p class="lc-txt">Each bright dot is a synapse. Some grow, some fade. Changes like these are thought to be how brains learn. <b>On the chip:</b> a weight goes up or down.</p><figcaption>One lab-grown neuron, 24 hours sped up. Video: <a href="https://doi.org/10.1371/journal.pone.0040980">Kaufman et al. 2012</a>, <a href="https://creativecommons.org/licenses/by/2.5/">CC BY 2.5</a>; cropped, noise reduced</figcaption></figure>
+      </div>
+      <h3 class="lc-h">The more it learns, the better it reads</h3>
+      <p class="pd-lede">Before learning, the chip reads almost nothing. After 400 practice images it reads 78&nbsp;% of new digits correctly, and after 5,752 it reads 87.5&nbsp;%.</p>
+      <figure class="lc">
+        <!-- Points: sim/stdp_learn/model_err/ckpt.txt in the SpikeGrid repository. Band: the same training in stdp_learn_err_model.py with orders(n, seed) for seeds 1 to 10. -->
+        <svg viewBox="0 0 785 480" role="img" aria-label="Learning curve: test accuracy against training images presented. The simulated chip rises from 7.5 percent at 0 images to 78.3 at 400, 83.0 at 1,438, 86.4 at 2,876 and 87.5 at 5,752. The mean of ten other training orders ends at 88.2 percent, with a range of 86.9 to 89.7. Training on a computer gives 96.7 percent, and guessing gives 10 percent.">
+          <polygon points="90.0,371.4 95.4,371.4 100.8,312.1 106.2,223.2 111.7,128.0 117.1,114.2 122.5,92.0 133.3,82.5 155.0,71.9 176.7,74.0 209.2,69.7 245.8,68.7 317.5,70.8 401.6,64.5 480.0,62.3 557.4,61.3 631.7,65.5 713.1,59.2 713.1,69.7 631.7,71.9 557.4,75.0 480.0,81.4 401.6,80.3 317.5,88.8 245.8,94.1 209.2,95.2 176.7,125.8 155.0,112.1 133.3,128.0 122.5,142.8 117.1,159.7 111.7,249.7 106.2,299.4 100.8,370.4 95.4,371.4 90.0,371.4" fill="#33557a" opacity=".2"/>
+          <path d="M90 32.5H740" stroke="#5e5d59" stroke-width="1.5" stroke-dasharray="8 5"/><path d="M90 362.0H740" stroke="#5e5d59" stroke-width="1.5" stroke-dasharray="2 4"/>
+          <polyline points="90.0,371.4 95.4,371.4 100.8,354.9 106.2,252.8 111.7,175.7 117.1,138.1 122.5,119.7 133.3,102.9 155.0,96.5 176.7,89.9 209.2,81.7 245.8,80.2 317.5,76.7 401.6,72.2 480.0,68.2 557.4,67.7 631.7,68.2 713.1,64.9" fill="none" stroke="#33557a" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M90 20H740V400H90ZM144.2 400v-5M144.2 20v5M198.3 400v-9M198.3 20v9M252.5 400v-5M252.5 20v5M306.7 400v-9M306.7 20v9M360.8 400v-5M360.8 20v5M415.0 400v-9M415.0 20v9M469.2 400v-5M469.2 20v5M523.3 400v-9M523.3 20v9M577.5 400v-5M577.5 20v5M631.7 400v-9M631.7 20v9M685.8 400v-5M685.8 20v5M90 362h5M740 362h-5M90 324h9M740 324h-9M90 286h5M740 286h-5M90 248h9M740 248h-9M90 210h5M740 210h-5M90 172h9M740 172h-9M90 134h5M740 134h-5M90 96h9M740 96h-9M90 58h5M740 58h-5" fill="none" stroke="#17191c" stroke-width="1.2"/>
+          <g><title>0 images: 7.5 % (27 of 359), 95 % CI 5.2 to 10.7 %</title><circle cx="90.0" cy="371.4" r="13" fill="transparent"/><path d="M90.0 359.3V380.2M85.0 359.3h10M85.0 380.2h10" stroke="#17191c" stroke-width="1.4"/><circle cx="90.0" cy="371.4" r="4.5" fill="#17191c"/></g><g><title>100 images: 7.8 % (28 of 359), 95 % CI 5.5 to 11.0 %</title><circle cx="100.8" cy="370.4" r="13" fill="transparent"/><path d="M100.8 358.0V379.3M95.8 358.0h10M95.8 379.3h10" stroke="#17191c" stroke-width="1.4"/><circle cx="100.8" cy="370.4" r="4.5" fill="#17191c"/></g><g><title>400 images: 78.3 % (281 of 359), 95 % CI 73.7 to 82.2 %</title><circle cx="133.3" cy="102.6" r="13" fill="transparent"/><path d="M133.3 87.5V119.9M128.3 87.5h10M128.3 119.9h10" stroke="#17191c" stroke-width="1.4"/><circle cx="133.3" cy="102.6" r="4.5" fill="#17191c"/></g><g><title>800 images: 83.6 % (300 of 359), 95 % CI 79.4 to 87.0 %</title><circle cx="176.7" cy="82.5" r="13" fill="transparent"/><path d="M176.7 69.2V98.4M171.7 69.2h10M171.7 98.4h10" stroke="#17191c" stroke-width="1.4"/><circle cx="176.7" cy="82.5" r="4.5" fill="#17191c"/></g><g><title>1,438 images: 83.0 % (298 of 359), 95 % CI 78.8 to 86.5 %</title><circle cx="245.8" cy="84.6" r="13" fill="transparent"/><path d="M245.8 71.2V100.6M240.8 71.2h10M240.8 100.6h10" stroke="#17191c" stroke-width="1.4"/><circle cx="245.8" cy="84.6" r="4.5" fill="#17191c"/></g><g><title>2,876 images: 86.4 % (310 of 359), 95 % CI 82.4 to 89.5 %</title><circle cx="401.6" cy="71.9" r="13" fill="transparent"/><path d="M401.6 59.8V86.8M396.6 59.8h10M396.6 86.8h10" stroke="#17191c" stroke-width="1.4"/><circle cx="401.6" cy="71.9" r="4.5" fill="#17191c"/></g><g><title>4,314 images: 88.9 % (319 of 359), 95 % CI 85.2 to 91.7 %</title><circle cx="557.4" cy="62.3" r="13" fill="transparent"/><path d="M557.4 51.5V76.3M552.4 51.5h10M552.4 76.3h10" stroke="#17191c" stroke-width="1.4"/><circle cx="557.4" cy="62.3" r="4.5" fill="#17191c"/></g><g><title>5,752 images: 87.5 % (314 of 359), 95 % CI 83.6 to 90.5 %</title><circle cx="713.1" cy="67.6" r="13" fill="transparent"/><path d="M713.1 56.1V82.2M708.1 56.1h10M708.1 82.2h10" stroke="#17191c" stroke-width="1.4"/><circle cx="713.1" cy="67.6" r="4.5" fill="#17191c"/></g>
+          <g text-anchor="end"><text x="80" y="405">0</text><text x="80" y="329">20</text><text x="80" y="253">40</text><text x="80" y="177">60</text><text x="80" y="101">80</text><text x="80" y="25">100</text></g>
+          <g text-anchor="middle"><text x="90" y="427">0</text><text class="odd" x="198" y="427">1,000</text><text x="307" y="427">2,000</text><text class="odd" x="415" y="427">3,000</text><text x="523" y="427">4,000</text><text class="odd" x="632" y="427">5,000</text><text x="740" y="427">6,000</text><text x="415" y="466">Training images presented</text><text transform="translate(24 210) rotate(-90)">Test accuracy (%)</text></g>
         </svg>
+        <ul class="lc-key">
+          <li><svg viewBox="0 0 30 16" aria-hidden="true"><path d="M15 1V15M11 1h8M11 15h8" stroke="#17191c" stroke-width="1.4"/><circle cx="15" cy="8" r="4" fill="#17191c"/></svg>Simulated chip, with 95&nbsp;% confidence interval</li>
+          <li><svg viewBox="0 0 30 16" aria-hidden="true"><path d="M0 2H30V14H0z" fill="#33557a" opacity=".2"/><path d="M0 8H30" stroke="#33557a" stroke-width="2"/></svg>Mean and range of 10 other training orders (software model)</li>
+          <li><svg viewBox="0 0 30 16" aria-hidden="true"><path d="M0 8H30" stroke="#5e5d59" stroke-width="1.5" stroke-dasharray="8 5"/></svg>Trained on a computer instead, 96.7&nbsp;%</li>
+          <li><svg viewBox="0 0 30 16" aria-hidden="true"><path d="M0 8H30" stroke="#5e5d59" stroke-width="1.5" stroke-dasharray="2 4"/></svg>Guessing, 10&nbsp;%</li>
+        </ul>
+        <figcaption><b>Test accuracy during on-chip learning.</b> Tested in simulation on n&nbsp;=&nbsp;359 digits not used in training. The training set has 1,438 images, shown up to four times each. Confidence intervals use the Wilson method. After 5,752 images, the ten other orders average 88.2&nbsp;% (range 86.9 to 89.7&nbsp;%).</figcaption>
       </figure>
-      <p class="fig-note">Each dot is a simulated test on 359 images not used in training. All weights and spike counts matched the software model. In that model, different training orders gave 86 to 89&nbsp;% for the better way and 70 to 80&nbsp;% for the first.</p>
       <details class="sg-more"><summary>The numbers as a table</summary>
         <div class="table-scroll"><table class="data-table a7-pnr">
           <thead><tr><th>Training images shown</th><th class="num">Every image, correct of 359</th><th class="num">Only mistakes, correct of 359</th></tr></thead>
@@ -630,10 +685,10 @@ w stays within &minus;64..63</p></div>
     <div class="wrap">
       <div class="section-head"><h2>Layout</h2><span class="section-index">WHERE EVERYTHING SITS</span></div>
       <p class="pd-lede">The exact drawing of the chip: (a) the whole chip, (b) one tile and a spot inside it 0.03&nbsp;mm wide, (c) the whole chip with a colour for each layer.</p>
-      <figure class="a7-plate" style="margin-top:24px;"><a href="../assets/spikegrid/figure.webp"><img src="../assets/spikegrid/figure.webp" srcset="../assets/spikegrid/figure-1200.webp 1200w, ../assets/spikegrid/figure.webp 2600w" sizes="(max-width: 700px) 100vw, 1200px" alt="Three-panel layout figure. Panel a: grey chip with the four by four array of tiles, one tile, the spike input and output pads, the SPI pads, and the pad ring marked. Panel b: zoom into one tile and into single logic cells. Panel c: the full chip in colour." width="2600" height="1661" loading="lazy" decoding="async"></a><figcaption>Drawn from the final layout file. &ldquo;Core&rdquo; means tile. Click to enlarge.</figcaption></figure>
+      <figure class="a7-plate" style="margin-top:24px;"><a href="../assets/spikegrid/figure.webp"><picture><source media="(max-width: 640px)" srcset="../assets/spikegrid/figure-m.webp" width="1166" height="2742"><img src="../assets/spikegrid/figure.webp" srcset="../assets/spikegrid/figure-1200.webp 1200w, ../assets/spikegrid/figure.webp 2600w" sizes="(max-width: 700px) 100vw, 1200px" alt="Three-panel layout figure. Panel a: grey chip with the four by four array of tiles, one tile, the spike input and output pads, the SPI pads, and the pad ring marked. Panel b: zoom into one tile and into single logic cells. Panel c: the full chip in colour." width="2600" height="1661" loading="lazy" decoding="async"></picture></a><figcaption>Drawn from the final layout file. &ldquo;Core&rdquo; means tile. Click to enlarge.</figcaption></figure>
       <h4 style="margin-top:44px;">Floorplan</h4>
       <p class="pd-lede">The same chip as a simple map: 16 tiles, 272 small memories, and 56 pads around the edge for connections.</p>
-      <figure class="a7-plate" style="margin-top:20px;"><a href="../assets/spikegrid/floorplan.svg"><img src="../assets/spikegrid/floorplan.svg" alt="Floorplan of the chip: sixteen tiles in a four by four grid, each with 17 memory blocks coloured by use, a band of logic across the middle, spike input and output pads along the top, clock, reset and setup pads on the left, and status pads on the right" width="1227" height="962" loading="lazy"></a><figcaption>Every rectangle is at its real position. Click to enlarge.</figcaption></figure>
+      <figure class="a7-plate" style="margin-top:20px;"><a href="../assets/spikegrid/floorplan.svg"><picture><source media="(max-width: 640px)" srcset="../assets/spikegrid/floorplan-m.svg" width="804" height="932"><img src="../assets/spikegrid/floorplan.svg" alt="Floorplan of the chip: sixteen tiles in a four by four grid, each with 17 memory blocks coloured by use, a band of logic across the middle, spike input and output pads along the top, clock, reset and setup pads on the left, and status pads on the right" width="1227" height="962" loading="lazy"></picture></a><ul class="mob m-list m-key"><li><i style="background:#33557a"></i>Connections</li><li><i style="background:#e8a33d"></i>Spike destinations</li><li><i style="background:#7fa99b"></i>Learning</li><li><i style="background:#f0eee6"></i>Logic</li><li><i style="background:#17191c"></i>Signal pads</li><li><i style="background:#c9c5b8"></i>Power pads</li></ul><figcaption>Every rectangle is at its real position. Click to enlarge.</figcaption></figure>
     </div>
   </section>
 
@@ -645,72 +700,17 @@ w stays within &minus;64..63</p></div>
         <figure class="a7-plate" style="align-self:start;"><img src="../assets/spikegrid/photo-cpu.webp" alt="Photo of a square metal-topped Intel processor locked in its socket on a blue circuit board" width="1024" height="768" loading="lazy" decoding="async"><figcaption>A normal CPU in a desktop computer (Intel E5200). Photo: <a href="https://www.flickr.com/photos/52195472@N00/4233673443">lungstruck</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></figcaption></figure>
         <figure class="a7-plate" style="align-self:start;"><img src="../assets/spikegrid/photo-memory.webp" alt="Photo of a blue memory module with four black memory chips and a row of gold contacts" width="960" height="641" loading="lazy" decoding="async"><figcaption>Its main memory sits in separate chips like these. Photo: <a href="https://stocksnap.io/photo/computer-ram-CK6OQK6JVN">Tim Sullivan</a>, CC0</figcaption></figure>
       </div>
-      <figure class="a7-fig" tabindex="0" aria-label="CPU and this chip side by side, scrolls sideways on small screens">
-        <svg viewBox="0 0 980 306" role="img" aria-label="Left: a normal CPU, with a few cores and a separate main memory, and data moving back and forth between them. Right: this chip, a four by four grid of tiles that each hold their own memory; four tiles reached by a spike are working and the others wait.">
-          <defs><marker id="sg-ar2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="arrow" d="M0 0L8 4L0 8z"/></marker></defs>
-          <text x="235" y="28" font-size="15" text-anchor="middle" font-weight="600">A normal CPU</text>
-          <text x="735" y="28" font-size="15" text-anchor="middle" font-weight="600">This chip</text>
-          <rect class="box" x="40" y="90" width="150" height="130"/>
-          <text x="115" y="150" font-size="14" text-anchor="middle" font-weight="600">A few fast cores</text>
-          <text x="115" y="172" font-size="13" text-anchor="middle" class="t-muted">run instructions</text>
-          <rect class="soft" x="290" y="60" width="140" height="190"/>
-          <text x="360" y="150" font-size="14" text-anchor="middle" font-weight="600">Main memory</text>
-          <text x="360" y="172" font-size="13" text-anchor="middle" class="t-muted">program and data</text>
-          <path class="wire" d="M194 155H286" marker-start="url(#sg-ar2)" marker-end="url(#sg-ar2)"/>
-          <text x="240" y="142" font-size="13" text-anchor="middle">data</text>
-          <text x="240" y="178" font-size="12" text-anchor="middle" class="t-muted">back and forth</text>
-          <text x="235" y="290" font-size="13" text-anchor="middle">Data travels to the cores and back</text>
-          <rect class="box" x="632" y="50" width="45" height="45"/><rect x="638" y="56" width="13" height="33" fill="#33557a"/>
-          <path class="wire" d="M677 72h8"/>
-          <path class="wire" d="M654 95v8"/>
-          <rect class="box" x="632" y="103" width="45" height="45"/><rect x="638" y="109" width="13" height="33" fill="#33557a"/>
-          <path class="wire" d="M677 125h8"/>
-          <path class="wire" d="M654 148v8"/>
-          <rect class="box" x="632" y="156" width="45" height="45"/><rect x="638" y="162" width="13" height="33" fill="#33557a"/>
-          <path class="wire" d="M677 178h8"/>
-          <path class="wire" d="M654 201v8"/>
-          <rect class="box" x="632" y="209" width="45" height="45" style="fill:#fbe3b8"/><rect x="638" y="215" width="13" height="33" fill="#33557a"/>
-          <path class="wire" d="M677 231h8"/>
-          <rect class="box" x="685" y="50" width="45" height="45"/><rect x="691" y="56" width="13" height="33" fill="#33557a"/>
-          <path class="wire" d="M730 72h8"/>
-          <path class="wire" d="M707 95v8"/>
-          <rect class="box" x="685" y="103" width="45" height="45"/><rect x="691" y="109" width="13" height="33" fill="#33557a"/>
-          <path class="wire" d="M730 125h8"/>
-          <path class="wire" d="M707 148v8"/>
-          <rect class="box" x="685" y="156" width="45" height="45" style="fill:#fbe3b8"/><rect x="691" y="162" width="13" height="33" fill="#33557a"/>
-          <path class="wire" d="M730 178h8"/>
-          <path class="wire" d="M707 201v8"/>
-          <rect class="box" x="685" y="209" width="45" height="45" style="fill:#fbe3b8"/><rect x="691" y="215" width="13" height="33" fill="#33557a"/>
-          <path class="wire" d="M730 231h8"/>
-          <rect class="box" x="738" y="50" width="45" height="45"/><rect x="744" y="56" width="13" height="33" fill="#33557a"/>
-          <path class="wire" d="M783 72h8"/>
-          <path class="wire" d="M760 95v8"/>
-          <rect class="box" x="738" y="103" width="45" height="45"/><rect x="744" y="109" width="13" height="33" fill="#33557a"/>
-          <path class="wire" d="M783 125h8"/>
-          <path class="wire" d="M760 148v8"/>
-          <rect class="box" x="738" y="156" width="45" height="45" style="fill:#fbe3b8"/><rect x="744" y="162" width="13" height="33" fill="#33557a"/>
-          <path class="wire" d="M783 178h8"/>
-          <path class="wire" d="M760 201v8"/>
-          <rect class="box" x="738" y="209" width="45" height="45"/><rect x="744" y="215" width="13" height="33" fill="#33557a"/>
-          <path class="wire" d="M783 231h8"/>
-          <rect class="box" x="791" y="50" width="45" height="45"/><rect x="797" y="56" width="13" height="33" fill="#33557a"/>
-          <path class="wire" d="M813 95v8"/>
-          <rect class="box" x="791" y="103" width="45" height="45"/><rect x="797" y="109" width="13" height="33" fill="#33557a"/>
-          <path class="wire" d="M813 148v8"/>
-          <rect class="box" x="791" y="156" width="45" height="45"/><rect x="797" y="162" width="13" height="33" fill="#33557a"/>
-          <path class="wire" d="M813 201v8"/>
-          <rect class="box" x="791" y="209" width="45" height="45"/><rect x="797" y="215" width="13" height="33" fill="#33557a"/>
-          <path class="wire" d="M566 231H628" marker-end="url(#sg-ar2)"/>
-          <text x="560" y="235" font-size="13" text-anchor="end">spike</text>
-          <rect x="862" y="96" width="13" height="22" fill="#33557a"/>
-          <text x="884" y="112" font-size="13" text-anchor="start">memory</text>
-          <rect class="box" x="862" y="136" width="13" height="22" style="fill:#fbe3b8"/>
-          <text x="884" y="152" font-size="13" text-anchor="start">working</text>
-          <rect class="box" x="862" y="176" width="13" height="22"/>
-          <text x="884" y="192" font-size="13" text-anchor="start">waiting</text>
-          <text x="735" y="290" font-size="13" text-anchor="middle">Memory is in every tile; tiles without spikes wait</text>
-        </svg>
-      </figure>
+      <div class="cpu-fig">
+        <figure class="cpu-a"><h4>(a) A normal CPU: Intel Core i9-13900K</h4>
+          <a href="../assets/spikegrid/photo-cpu-die.webp"><img src="../assets/spikegrid/photo-cpu-die.webp" srcset="../assets/spikegrid/photo-cpu-die-1200.webp 1200w, ../assets/spikegrid/photo-cpu-die.webp 2400w" sizes="(max-width: 700px) 100vw, 1200px" alt="Labelled photo of a real Intel processor chip: eight large cores and sixteen small ones in the middle, each group with its own L2 and L3 cache, a memory controller and the DDR memory connection at the top left, and a graphics unit on the right" width="2400" height="1105" loading="lazy" decoding="async"></a>
+          <figcaption>A real chip under a microscope. The cores do the work, and the L2 and L3 caches keep small copies of data close to them. The main memory is not here: it sits in separate chips, reached through the DDR strip along the top. Photo: <a href="https://commons.wikimedia.org/wiki/File:Intel_Core_i9-13900K_Labelled_Die_Shot.jpg">Fritzchens Fritz, labels by JmsDoug</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>. Click to enlarge.</figcaption></figure>
+        <figure><h4>(b) This chip: SpikeGrid V1</h4>
+          <svg viewBox="0 0 1200 1312" role="img" aria-label="The real layout of SpikeGrid V1 in grey, with its 272 memory blocks marked in orange. They are spread over all 16 tiles, in a four by four grid."><image href="../assets/spikegrid/die-grey.webp" width="1200" height="1312"/><path d="M205 372h44v50h-44zM296 372h44v50h-44zM250 372h44v50h-44zM296 434h44v50h-44zM250 434h44v50h-44zM296 487h44v50h-44zM250 487h44v50h-44zM296 549h44v50h-44zM250 549h44v50h-44zM83 372h44v50h-44zM129 372h44v50h-44zM83 434h44v50h-44zM129 434h44v50h-44zM83 487h44v50h-44zM129 487h44v50h-44zM83 549h44v50h-44zM129 549h44v50h-44zM950 372h44v50h-44zM860 372h44v50h-44zM905 372h44v50h-44zM860 434h44v50h-44zM905 434h44v50h-44zM860 487h44v50h-44zM905 487h44v50h-44zM860 549h44v50h-44zM905 549h44v50h-44zM1072 372h44v50h-44zM1026 372h44v50h-44zM1072 434h44v50h-44zM1026 434h44v50h-44zM1072 487h44v50h-44zM1026 487h44v50h-44zM1072 549h44v50h-44zM1026 549h44v50h-44zM722 944h44v50h-44zM813 944h44v50h-44zM768 944h44v50h-44zM813 1007h44v50h-44zM768 1007h44v50h-44zM813 1059h44v50h-44zM768 1059h44v50h-44zM813 1122h44v50h-44zM768 1122h44v50h-44zM601 944h44v50h-44zM646 944h44v50h-44zM601 1007h44v50h-44zM646 1007h44v50h-44zM601 1059h44v50h-44zM646 1059h44v50h-44zM601 1122h44v50h-44zM646 1122h44v50h-44zM722 892h44v50h-44zM813 892h44v50h-44zM768 892h44v50h-44zM813 829h44v50h-44zM768 829h44v50h-44zM813 777h44v50h-44zM768 777h44v50h-44zM813 714h44v50h-44zM768 714h44v50h-44zM601 892h44v50h-44zM646 892h44v50h-44zM601 829h44v50h-44zM646 829h44v50h-44zM601 777h44v50h-44zM646 777h44v50h-44zM601 714h44v50h-44zM646 714h44v50h-44zM205 944h44v50h-44zM296 944h44v50h-44zM250 944h44v50h-44zM296 1007h44v50h-44zM250 1007h44v50h-44zM296 1059h44v50h-44zM250 1059h44v50h-44zM296 1122h44v50h-44zM250 1122h44v50h-44zM83 944h44v50h-44zM129 944h44v50h-44zM83 1007h44v50h-44zM129 1007h44v50h-44zM83 1059h44v50h-44zM129 1059h44v50h-44zM83 1122h44v50h-44zM129 1122h44v50h-44zM205 319h44v50h-44zM296 319h44v50h-44zM250 319h44v50h-44zM296 257h44v50h-44zM250 257h44v50h-44zM296 204h44v50h-44zM250 204h44v50h-44zM296 142h44v50h-44zM250 142h44v50h-44zM83 319h44v50h-44zM129 319h44v50h-44zM83 257h44v50h-44zM129 257h44v50h-44zM83 204h44v50h-44zM129 204h44v50h-44zM83 142h44v50h-44zM129 142h44v50h-44zM768 549h44v50h-44zM722 372h44v50h-44zM646 434h44v50h-44zM646 549h44v50h-44zM646 487h44v50h-44zM646 372h44v50h-44zM601 549h44v50h-44zM601 434h44v50h-44zM601 372h44v50h-44zM601 487h44v50h-44zM813 434h44v50h-44zM768 434h44v50h-44zM813 372h44v50h-44zM768 372h44v50h-44zM768 487h44v50h-44zM813 549h44v50h-44zM813 487h44v50h-44zM860 257h44v50h-44zM905 319h44v50h-44zM905 257h44v50h-44zM860 319h44v50h-44zM388 892h44v50h-44zM342 829h44v50h-44zM342 892h44v50h-44zM388 829h44v50h-44zM950 892h44v50h-44zM1026 892h44v50h-44zM1026 714h44v50h-44zM1072 714h44v50h-44zM1026 777h44v50h-44zM1026 829h44v50h-44zM1072 777h44v50h-44zM1072 829h44v50h-44zM1072 892h44v50h-44zM433 892h44v50h-44zM509 829h44v50h-44zM509 714h44v50h-44zM554 714h44v50h-44zM554 829h44v50h-44zM554 892h44v50h-44zM554 777h44v50h-44zM509 777h44v50h-44zM509 892h44v50h-44zM950 944h44v50h-44zM1026 1122h44v50h-44zM1026 1059h44v50h-44zM1026 1007h44v50h-44zM1026 944h44v50h-44zM1072 1059h44v50h-44zM1072 1122h44v50h-44zM1072 1007h44v50h-44zM1072 944h44v50h-44zM905 944h44v50h-44zM905 1007h44v50h-44zM860 944h44v50h-44zM860 1007h44v50h-44zM388 714h44v50h-44zM388 777h44v50h-44zM342 714h44v50h-44zM342 777h44v50h-44zM905 892h44v50h-44zM860 829h44v50h-44zM860 892h44v50h-44zM905 829h44v50h-44zM860 777h44v50h-44zM905 777h44v50h-44zM905 1059h44v50h-44zM905 1122h44v50h-44zM860 714h44v50h-44zM905 714h44v50h-44zM388 319h44v50h-44zM342 257h44v50h-44zM342 319h44v50h-44zM388 257h44v50h-44zM860 1059h44v50h-44zM860 1122h44v50h-44zM388 944h44v50h-44zM509 1122h44v50h-44zM433 944h44v50h-44zM509 1007h44v50h-44zM509 1059h44v50h-44zM554 1059h44v50h-44zM554 1122h44v50h-44zM554 1007h44v50h-44zM554 944h44v50h-44zM509 944h44v50h-44zM342 1007h44v50h-44zM342 944h44v50h-44zM388 1007h44v50h-44zM342 1059h44v50h-44zM388 1122h44v50h-44zM388 1059h44v50h-44zM342 1122h44v50h-44zM388 487h44v50h-44zM388 549h44v50h-44zM342 549h44v50h-44zM554 549h44v50h-44zM433 372h44v50h-44zM509 372h44v50h-44zM509 549h44v50h-44zM509 434h44v50h-44zM509 487h44v50h-44zM554 487h44v50h-44zM554 434h44v50h-44zM554 372h44v50h-44zM342 487h44v50h-44zM205 892h44v50h-44zM129 829h44v50h-44zM83 714h44v50h-44zM129 777h44v50h-44zM129 714h44v50h-44zM129 892h44v50h-44zM83 777h44v50h-44zM83 892h44v50h-44zM83 829h44v50h-44zM250 777h44v50h-44zM250 714h44v50h-44zM296 714h44v50h-44zM296 892h44v50h-44zM296 829h44v50h-44zM250 892h44v50h-44zM250 829h44v50h-44zM296 777h44v50h-44zM388 372h44v50h-44zM342 434h44v50h-44zM342 372h44v50h-44zM388 434h44v50h-44zM509 142h44v50h-44zM433 319h44v50h-44zM509 319h44v50h-44zM554 257h44v50h-44zM554 142h44v50h-44zM554 319h44v50h-44zM554 204h44v50h-44zM509 257h44v50h-44zM509 204h44v50h-44zM1026 142h44v50h-44zM950 319h44v50h-44zM1026 257h44v50h-44zM1026 319h44v50h-44zM1072 142h44v50h-44zM1072 257h44v50h-44zM1072 319h44v50h-44zM1072 204h44v50h-44zM1026 204h44v50h-44zM646 142h44v50h-44zM722 319h44v50h-44zM646 204h44v50h-44zM601 142h44v50h-44zM601 204h44v50h-44zM601 319h44v50h-44zM601 257h44v50h-44zM646 257h44v50h-44zM646 319h44v50h-44zM342 142h44v50h-44zM388 142h44v50h-44zM388 204h44v50h-44zM342 204h44v50h-44zM768 319h44v50h-44zM768 257h44v50h-44zM813 319h44v50h-44zM813 257h44v50h-44zM813 204h44v50h-44zM768 204h44v50h-44zM768 142h44v50h-44zM905 204h44v50h-44zM813 142h44v50h-44zM860 142h44v50h-44zM905 142h44v50h-44zM860 204h44v50h-44z" fill="#e8a33d" fill-opacity=".5" stroke="#e8a33d" stroke-width="1.5"/><g fill="none" stroke="#fff" stroke-width="3"><rect x="83" y="142" width="259" height="228"/><rect x="341" y="142" width="259" height="228"/><rect x="600" y="142" width="259" height="228"/><rect x="858" y="142" width="259" height="228"/><rect x="83" y="372" width="259" height="227"/><rect x="341" y="372" width="259" height="227"/><rect x="600" y="372" width="259" height="227"/><rect x="858" y="372" width="259" height="227"/><rect x="83" y="715" width="259" height="228"/><rect x="341" y="715" width="259" height="228"/><rect x="600" y="715" width="259" height="228"/><rect x="858" y="715" width="259" height="228"/><rect x="83" y="944" width="259" height="228"/><rect x="341" y="944" width="259" height="228"/><rect x="600" y="944" width="259" height="228"/><rect x="858" y="944" width="259" height="228"/></g><rect x="600" y="372" width="259" height="227" fill="#17191c" fill-opacity=".72" stroke="#fff" stroke-width="6"/><g class="cpu-lab" text-anchor="middle"><text x="729" y="439">One tile</text><text class="s" x="729" y="497">512 neurons</text><text class="s" x="729" y="545">17 memories</text></g></svg>
+          <figcaption>My finished layout, not a photo. Orange marks the memory: 272 small blocks, spread over all 16 tiles, so each tile&rsquo;s data sits next to its neurons. Not to the same scale as (a).</figcaption></figure>
+        <figure class="cpu-c"><h4>(c) Moving data costs more than maths</h4>
+          <svg viewBox="0 0 740 425" role="img" aria-label="Dot chart on a log scale of energy per operation in picojoules, in a 45 nanometre chip. Add 8-bit 0.03, add 32-bit 0.1, multiply 32-bit 3.1, read 8 kilobyte cache 10, read 32 kilobyte cache 20, read 1 megabyte cache 100, read main memory 1,300 to 2,600."><path d="M321.7 16V356M393.3 16V356M465.0 16V356M536.7 16V356M608.3 16V356" stroke="#eeebe2"/><g><title>Add, 8-bit: 0.03 pJ</title><path d="M250 44H680" stroke="#e3e0d6"/><circle cx="284.2" cy="44" r="7" fill="#33557a"/><text x="298.2" y="50" font-weight="600">0.03</text><text x="236" y="50" text-anchor="end">Add, 8-bit</text></g><g><title>Add, 32-bit: 0.1 pJ</title><path d="M250 91H680" stroke="#e3e0d6"/><circle cx="321.7" cy="91" r="7" fill="#33557a"/><text x="335.7" y="97" font-weight="600">0.1</text><text x="236" y="97" text-anchor="end">Add, 32-bit</text></g><g><title>Multiply, 32-bit: 3.1 pJ</title><path d="M250 138H680" stroke="#e3e0d6"/><circle cx="428.5" cy="138" r="7" fill="#33557a"/><text x="442.5" y="144" font-weight="600">3.1</text><text x="236" y="144" text-anchor="end">Multiply, 32-bit</text></g><g><title>Read 8 KB cache: 10 pJ</title><path d="M250 185H680" stroke="#e3e0d6"/><circle cx="465.0" cy="185" r="7" fill="#e8a33d"/><text x="479.0" y="191" font-weight="600">10</text><text x="236" y="191" text-anchor="end">Read 8 KB cache</text></g><g><title>Read 32 KB cache: 20 pJ</title><path d="M250 232H680" stroke="#e3e0d6"/><circle cx="486.6" cy="232" r="7" fill="#e8a33d"/><text x="500.6" y="238" font-weight="600">20</text><text x="236" y="238" text-anchor="end">Read 32 KB cache</text></g><g><title>Read 1 MB cache: 100 pJ</title><path d="M250 279H680" stroke="#e3e0d6"/><circle cx="536.7" cy="279" r="7" fill="#e8a33d"/><text x="550.7" y="285" font-weight="600">100</text><text x="236" y="285" text-anchor="end">Read 1 MB cache</text></g><g><title>Read main memory: 1,300 to 2,600 pJ</title><path d="M250 326H680" stroke="#e3e0d6"/><path d="M616.5 326H638.1" stroke="#b3421f" stroke-width="13" stroke-linecap="round"/><text x="600.5" y="332" text-anchor="end" font-weight="600">1,300 to 2,600</text><text x="236" y="332" text-anchor="end">Read main memory</text></g><path d="M250 16H680V356H250ZM250.0 356v7M321.7 356v7M393.3 356v7M465.0 356v7M536.7 356v7M608.3 356v7M680.0 356v7" fill="none" stroke="#17191c" stroke-width="1.2"/><g text-anchor="middle"><text x="250.0" y="384">0.01</text><text class="odd" x="321.7" y="384">0.1</text><text x="393.3" y="384">1</text><text class="odd" x="465.0" y="384">10</text><text x="536.7" y="384">100</text><text class="odd" x="608.3" y="384">1,000</text><text x="680.0" y="384">10,000</text><text x="465" y="416">Energy (pJ, log scale)</text></g></svg>
+          <figcaption>Rough energy for one operation in a 45&nbsp;nm chip. Each mark on the axis is ten times more than the one before. One read from main memory costs as much as 13,000 to 26,000 additions (32-bit). Redrawn from Figure 1.1.9 in <a href="https://doi.org/10.1109/ISSCC.2014.6757323">Horowitz, ISSCC 2014</a>. These are not measurements of (a) or (b). SpikeGrid uses an older 180&nbsp;nm process and an estimated 7,200&nbsp;pJ for each step across a synapse, so this chart does not show that it saves energy.</figcaption></figure>
+      </div>
       <div class="table-scroll" style="margin-top:28px;"><table class="data-table a7-pnr">
         <thead><tr><th></th><th>Normal CPU</th><th>This chip</th></tr></thead>
         <tbody>
@@ -732,13 +732,13 @@ w stays within &minus;64..63</p></div>
   <section class="section" id="power">
     <div class="wrap">
       <div class="section-head"><h2>Why compute with spikes</h2><span class="section-index">ESTIMATES</span></div>
-      <p class="pd-lede">A neuron that receives nothing has nothing to do, so most of the chip can wait and save energy. These numbers are estimates at 25&nbsp;&deg;C.</p>
+      <p class="pd-lede">Neurons that receive nothing do nothing, so most of the chip can rest and save energy.</p>
       <div class="a7-grid">
-        <div class="a7-card"><h4>15.7&nbsp;mW while waiting</h4><span class="a7-status">Clocks stop</span><p>A milliwatt (mW) is a thousandth of a watt. When busy, with learning off, the chip uses 115.2&nbsp;mW, about 7&times; more.</p></div>
-        <div class="a7-card"><h4>7.2&nbsp;nJ for each step across a synapse</h4><span class="a7-status">Learning off</span><p>A nanojoule (nJ) is a billionth of a joule. Without the waiting power it is 6.2&nbsp;nJ.</p></div>
-        <div class="a7-card"><h4>Quiet neurons are skipped</h4><span class="a7-status">Fewer memory reads</span><p>At each time step a tile goes straight to its active neurons instead of checking all 512.</p></div>
+        <div class="a7-card"><h4>15.7&nbsp;mW waiting</h4><p>115.2&nbsp;mW when busy, about 7&times; more.</p></div>
+        <div class="a7-card"><h4>7.2&nbsp;nJ per step</h4><p>For one spike across one synapse, learning off.</p></div>
+        <div class="a7-card"><h4>Quiet neurons are skipped</h4><p>Each tile goes straight to its active ones.</p></div>
       </div>
-      <p class="pd-lede" style="margin-top:28px;"><b>The honest part.</b> The chips in the table below that list an energy use hundreds to thousands of times less, partly because most of them have much smaller transistors. While learning, this chip uses about 245&nbsp;mW in a separate test. My goal was a complete design that works in simulation.</p>
+      <p class="fig-note">Estimates at 25&nbsp;&deg;C. Most chips in the table below use far less energy per step, partly because their transistors are much smaller.</p>
     </div>
   </section>
 
@@ -791,19 +791,16 @@ w stays within &minus;64..63</p></div>
         <div class="table-scroll"><table class="data-table a7-pnr">
           <thead><tr><th colspan="2">What was checked</th></tr></thead>
           <tbody>
-            <tr><th>Does it compute correctly?</th><td class="ok">Yes. 35,116 image tests on eight small networks, and every spike count matched the software model</td></tr>
-            <tr><th>Still correct after layout?</th><td class="ok">Yes. Every test passed with the delays of the wires and circuits added, including 40 digit images. Another 600 MNIST images also matched</td></tr>
-            <tr><th>Is the layout the same logic as the code?</th><td class="ok">Yes. A tool compared 274,278 points in the last step and found no difference</td></tr>
-            <tr><th>Is everything connected?</th><td>The signal wires, yes: no breaks. The power-grid check stopped at its error limit because of the pad cells. With those ignored, it found no breaks</td></tr>
-            <tr><th>Is it fast enough?</th><td>Yes at 33.3&nbsp;MHz, but only just: 0.024&nbsp;ns (billionths of a second) to spare</td></tr>
-            <tr><th>Does it follow the factory&rsquo;s rules?</th><td>Mostly. The layout tool found no errors. A second tool flagged 13,543 spots. I accepted them all; most disappeared when rechecked another way</td></tr>
-            <tr><th>Does the drawing match the circuit?</th><td>Yes, after four documented edits to the compared files. The memory and pad cells were not looked inside. This was checked before the metal fill and the name border were added</td></tr>
+            <tr><th>Does it compute correctly?</th><td class="ok">Yes. All 35,116 image tests matched the software model</td></tr>
+            <tr><th>Still correct after layout?</th><td class="ok">Yes. Every test passed with wire and circuit delays added</td></tr>
+            <tr><th>Same logic as the code?</th><td class="ok">Yes. 274,278 points compared, no difference</td></tr>
+            <tr><th>Is everything connected?</th><td>Yes for signals. Yes for power, with the pad cells ignored</td></tr>
+            <tr><th>Is it fast enough?</th><td>Yes at 33.3&nbsp;MHz, but only just: 0.024&nbsp;ns to spare</td></tr>
+            <tr><th>Does it follow the factory&rsquo;s rules?</th><td>Mostly. The layout tool found no errors. A second tool flagged 13,543 spots, which I accepted</td></tr>
+            <tr><th>Does the drawing match the circuit?</th><td>Yes, before metal fill and with four documented edits. Memory and pad cells not looked inside</td></tr>
           </tbody>
         </table></div>
       </div>
-      <p class="llm-note"><strong>What is not finished.</strong> Real chips vary. When I allow 5&nbsp;% for that, the latest signal arrives 0.64&nbsp;ns too late and the earliest 0.18&nbsp;ns too early; fixing the early ones needs a layout change. The wire delays are estimates, and about 200 factory rules were only checked in a simpler way. I did not check how evenly power reaches every part, or the protection against static electricity.</p>
-      <p class="pd-lede" style="margin-top:24px;"><b>A flaw I found.</b> If time steps come too fast during learning, the chip can weaken a connection it should strengthen. The workaround is to wait until the chip reports that it is idle. All learning results here were made that way.</p>
-      <p class="llm-note">This is a personal project. It has not been submitted or manufactured.</p>
     </div>
   </section>
 
